@@ -1,4 +1,5 @@
 .vscode
+.cursor
 test.ts
 test.py
 test.c++
