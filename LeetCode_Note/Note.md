@@ -1,0 +1,172 @@
+# LeetCode Solutions Note
+
+Solutions in TypeScript, Python, and C++.
+
+## 1. Two Sum
+
+- Solution 1: num2 = target - item then find if num2 in the collection or not - O(n^2)
+- Solution 2: similar to solution 1 but store and retrieve index - O(n)
+
+### TypeScript
+- Solution 1: scan the array for `num2` - O(n^2)
+- Solution 2: use `Map` to store and retrieve index - O(n)
+
+### Python
+- Solution 1: scan the list for `num2` - O(n^2)
+- Solution 2: use `dict` to store and retrieve index - O(n)
+
+### C++
+- Solution 1: scan the vector for `num2` - O(n^2)
+- Solution 2: use `unordered_map` to store and retrieve index - O(n)
+
+## 2. Palindrome Number
+
+- Solution 1: Detach last digit then create reversed num = reverse num * 10 + last digit - O(log10 x)
+
+### TypeScript
+- Same digit-reverse approach. Use integer division carefully (`Math.floor(x / 10)`).
+
+### Python
+- Same digit-reverse approach. Use `x // 10` and `x % 10`.
+
+### C++
+- Same digit-reverse approach. Use `x / 10` and `x % 10`. Watch overflow if reversing into `int`.
+
+## 3. Roman Integer
+
+- Solution 1: if prev num < current num => result - prev num - O(n)
+
+### TypeScript
+- Map Roman chars with a plain object or `Map`, then walk left to right.
+
+### Python
+- Map Roman chars with a `dict`, then walk left to right.
+
+### C++
+- Map Roman chars with `unordered_map<char, int>`, then walk left to right.
+
+## 14. Longest Common Prefix
+
+- Solution 1: Trie (Prefix tree) O(m*n) m length of word, n number of words
+- Solution 2: Take first word as prefix then trim until the prefix matches the start of every word - O(m*n)
+
+### TypeScript
+
+```ts
+class TrieNode {
+  children: Map<string, TrieNode> = new Map();
+  isEnd = false;
+}
+
+function longestCommonPrefix(strs: string[]): string {
+  const root = new TrieNode();
+
+  for (const str of strs) {
+    let node = root;
+    for (const char of str) {
+      let next = node.children.get(char);
+      if (!next) {
+        next = new TrieNode();
+        node.children.set(char, next);
+      }
+      node = next;
+    }
+    node.isEnd = true;
+  }
+
+  let prefix = "";
+  let node = root;
+  while (node.children.size === 1 && node.isEnd !== true) {
+    const [char, next] = [...node.children][0];
+    prefix += char;
+    node = next;
+  }
+
+  return prefix;
+}
+```
+
+- Solution 2: Take first word as prefix then trim till `indexOf === 0`
+
+### Python
+
+```python
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
+
+def longestCommonPrefix(strs: list[str]) -> str:
+    root = TrieNode()
+
+    for s in strs:
+        node = root
+        for ch in s:
+            if ch not in node.children:
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
+        node.is_end = True
+
+    prefix = ""
+    node = root
+    while len(node.children) == 1 and not node.is_end:
+        ch, node = next(iter(node.children.items()))
+        prefix += ch
+
+    return prefix
+```
+
+- Solution 2: Take first word as prefix then trim till `.startswith(prefix)` is true for every word
+
+### C++
+
+```cpp
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+struct TrieNode {
+  std::unordered_map<char, TrieNode*> children;
+  bool isEnd = false;
+};
+
+std::string longestCommonPrefix(std::vector<std::string>& strs) {
+  TrieNode* root = new TrieNode();
+
+  for (const std::string& str : strs) {
+    TrieNode* node = root;
+    for (char ch : str) {
+      if (!node->children.count(ch)) {
+        node->children[ch] = new TrieNode();
+      }
+      node = node->children[ch];
+    }
+    node->isEnd = true;
+  }
+
+  std::string prefix;
+  TrieNode* node = root;
+  while (node->children.size() == 1 && node->isEnd != true) {
+    auto it = node->children.begin();
+    prefix += it->first;
+    node = it->second;
+  }
+
+  return prefix;
+}
+```
+
+- Solution 2: Take first word as prefix then trim till `find(prefix) == 0`
+
+## 20. Valid Parentheses
+
+- Solution 1: Stack insert open parenthesis and compare the rest using a map - O(n)
+
+### TypeScript
+- Use an array as stack and a `Map` (or object) from close → open.
+
+### Python
+- Use a `list` as stack and a `dict` from close → open.
+
+### C++
+- Use `stack<char>` and `unordered_map<char, char>` from close → open.
