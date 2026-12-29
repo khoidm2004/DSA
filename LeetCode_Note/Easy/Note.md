@@ -203,13 +203,96 @@ public:
 
 - Map Roman chars with a plain object or `Map`, then walk left to right.
 
+```Ts
+function romanToInt(s: string): number {
+  const romanMap = new Map<string, number>([
+    ["I", 1],
+    ["V", 5],
+    ["X", 10],
+    ["L", 50],
+    ["C", 100],
+    ["D", 500],
+    ["M", 1000],
+  ]);
+
+  var sum = 0;
+  var prev = 0;
+  for (let i = 0; i < s.length; i++) {
+    const value = romanMap.get(s[i]);
+    if (value != undefined) {
+      sum += value;
+      if (prev < value) {
+        sum -= 2 * prev;
+      }
+      prev = value;
+    }
+  }
+  return sum;
+}
+```
+
 ### Python
 
 - Map Roman chars with a `dict`, then walk left to right.
 
+```python
+class Solution:
+    def romanToInt(self, s: str) -> int:
+        romanDict = {
+            "I": 1,
+            "V": 5,
+            "X": 10,
+            "L": 50,
+            "C": 100,
+            "D": 500,
+            "M": 1000,
+        }
+
+        sum = 0
+        prev = 0
+        for i in range(0, len(s), 1):
+            sum += romanDict.get(s[i])
+            if prev < romanDict.get(s[i]):
+                sum -= 2 * prev
+            prev = romanDict.get(s[i])
+        return sum
+```
+
 ### C++
 
 - Map Roman chars with `unordered_map<char, int>`, then walk left to right.
+
+```cpp
+#include <string>
+#include <iostream>
+#include <unordered_map>
+
+class Solution {
+public:
+    int romanToInt(std::string s) {
+        std::unordered_map<char, int> romanMap = {
+            {'I', 1},
+            {'V', 5},
+            {'X', 10},
+            {'L', 50},
+            {'C', 100},
+            {'D', 500},
+            {'M', 1000},
+        };
+        int sum = 0;
+        int prev = 0;
+
+        for (int i = 0; i < s.size(); i++ ){
+            sum += romanMap[s[i]];
+            if(prev < romanMap[s[i]]){
+                sum -= 2*prev;
+            }
+            prev = romanMap[s[i]];
+        }
+        return sum;
+    }
+};
+```
 
 ## 14. Longest Common Prefix
 
