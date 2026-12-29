@@ -5,31 +5,131 @@ Solutions in TypeScript, Python, and C++.
 ## 1. Two Sum
 
 - Solution 1: num2 = target - item then find if num2 in the collection or not - O(n^2)
+
 - Solution 2: similar to solution 1 but store and retrieve index - O(n)
 
 ### TypeScript
+
 - Solution 1: scan the array for `num2` - O(n^2)
+
+```Ts
+function twoSum(nums: number[], target: number): number[] {
+  for (let i = 0; i < nums.length; i++) {
+    var num2 = target - nums[i];
+    for (let a = 1; a < nums.length; a++) {
+      if (num2 == nums[a] && a !== i) {
+        return [i, a];
+      }
+    }
+  }
+  return [];
+}
+```
+
 - Solution 2: use `Map` to store and retrieve index - O(n)
 
+```Ts
+function twoSum(nums: number[], target: number):number[]{
+    const hashMap = new Map<number, number>();
+
+    for (let i = 0; i < nums.length; i++){
+      if (hashMap.has(target - nums[i])){
+        return [hashMap.get(target - nums[i]),i];
+      }
+      hashMap.set(nums[i],i)
+    }
+};
+```
+
 ### Python
+
 - Solution 1: scan the list for `num2` - O(n^2)
+
+```Python
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        for i in range(0, len(nums), 1):
+            num2 = target - nums[i]
+            for a in range(1, len(nums), 1):
+                if (num2 == nums[a] and a != i):
+                    return [i, a]
+```
+
 - Solution 2: use `dict` to store and retrieve index - O(n)
 
+```Python
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        dict = {}
+        for i in range(0, len(nums), 1):
+            num2 = target - nums[i]
+            if (num2 in dict):
+                return [dict.get(num2), i]
+            dict[nums[i]] = i
+        return []
+```
+
 ### C++
+
 - Solution 1: scan the vector for `num2` - O(n^2)
+
+```cpp
+#include <vector>
+
+class Solution {
+public:
+    std::vector<int> twoSum(std::vector<int>& nums, int target) {
+        for (int i = 0; i < nums.size(); i++){
+            int num2 = target - nums[i];
+            for (int a = 0; a < nums.size(); a++){
+                if(num2 == nums[a] && a != i){
+                    return {i, a};
+                }
+            }
+        }
+        return {};
+    }
+};
+```
+
 - Solution 2: use `unordered_map` to store and retrieve index - O(n)
+
+```cpp
+#include <vector>
+#include <unordered_map>
+
+class Solution {
+public:
+    std::vector<int> twoSum(std::vector<int>& nums, int target) {
+        std::unordered_map<int, int> hashMap;
+        for (int i = 0; i < nums.size(); i++){
+            int num2 = target - nums[i];
+            if(hashMap.count(num2) == 1){
+                auto index = hashMap.find(num2);
+                return {i, index->second};
+            }
+            hashMap[nums[i]] = i;
+        }
+        return {};
+    }
+};
+
+```
 
 ## 2. Palindrome Number
 
-- Solution 1: Detach last digit then create reversed num = reverse num * 10 + last digit - O(log10 x)
+- Solution 1: Detach last digit then create reversed num = reverse num \* 10 + last digit - O(log10 x)
 
 ### TypeScript
+
 - Same digit-reverse approach. Use integer division carefully (`Math.floor(x / 10)`).
 
 ### Python
+
 - Same digit-reverse approach. Use `x // 10` and `x % 10`.
 
 ### C++
+
 - Same digit-reverse approach. Use `x / 10` and `x % 10`. Watch overflow if reversing into `int`.
 
 ## 3. Roman Integer
@@ -37,18 +137,21 @@ Solutions in TypeScript, Python, and C++.
 - Solution 1: if prev num < current num => result - prev num - O(n)
 
 ### TypeScript
+
 - Map Roman chars with a plain object or `Map`, then walk left to right.
 
 ### Python
+
 - Map Roman chars with a `dict`, then walk left to right.
 
 ### C++
+
 - Map Roman chars with `unordered_map<char, int>`, then walk left to right.
 
 ## 14. Longest Common Prefix
 
-- Solution 1: Trie (Prefix tree) O(m*n) m length of word, n number of words
-- Solution 2: Take first word as prefix then trim until the prefix matches the start of every word - O(m*n)
+- Solution 1: Trie (Prefix tree) O(m\*n) m length of word, n number of words
+- Solution 2: Take first word as prefix then trim until the prefix matches the start of every word - O(m\*n)
 
 ### TypeScript
 
@@ -163,10 +266,13 @@ std::string longestCommonPrefix(std::vector<std::string>& strs) {
 - Solution 1: Stack insert open parenthesis and compare the rest using a map - O(n)
 
 ### TypeScript
+
 - Use an array as stack and a `Map` (or object) from close → open.
 
 ### Python
+
 - Use a `list` as stack and a `dict` from close → open.
 
 ### C++
+
 - Use `stack<char>` and `unordered_map<char, char>` from close → open.
