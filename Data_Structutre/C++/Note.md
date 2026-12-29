@@ -4,6 +4,43 @@ A practical reference: definition, C++ example, and when to use each structure.
 
 ---
 
+## Initialize with starting values
+
+Use a brace initializer when the values are already known. Each map entry is a `{key, value}` pair.
+
+```cpp
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+// Vector
+std::vector<int> nums = {10, 20, 30};
+
+// Map with char keys — matches s[i]
+std::unordered_map<char, int> romanMap = {
+    {'I', 1},
+    {'V', 5},
+    {'X', 10},
+};
+
+// Map with string keys
+std::unordered_map<std::string, int> ages = {
+    {"Alice", 30},
+    {"Bob", 25},
+};
+
+// Set
+std::unordered_set<int> seen = {1, 2, 3};
+```
+
+- `romanMap['I']` returns `1`. The lookup key type must match the map key type.
+- `s[i]` is a `char`, so use `unordered_map<char, int>` and char keys like `'I'`.
+- `"I"` is a `std::string`. It does not initialize `unordered_map<char, int>`.
+- `"I": 1` is not C++ map syntax. Use `{'I', 1}` or `{"Alice", 30}`.
+
+---
+
 ## 1. Array / `vector`
 
 **Definition:** An ordered, index-based collection of elements stored in contiguous memory. Access by index is O(1); insert/delete in the middle is O(n). Prefer `std::vector` for dynamic size; raw arrays/`std::array` for fixed size.
@@ -347,6 +384,12 @@ public:
 
 std::unordered_map<std::string, int> userAges;
 
+// Start with known pairs
+std::unordered_map<std::string, int> scores = {
+    {"alice", 100},
+    {"bob", 90},
+};
+
 // Insert / update
 userAges["Alice"] = 30;
 userAges["Bob"] = 25;
@@ -425,6 +468,7 @@ int fib(int n) {
 #include <unordered_set>
 
 std::unordered_set<int> ids;
+std::unordered_set<int> ready = {1, 2, 3};
 ids.insert(1);
 ids.insert(2);
 ids.insert(1);              // ignored

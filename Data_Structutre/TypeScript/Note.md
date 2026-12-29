@@ -4,6 +4,38 @@ A practical reference: definition, TypeScript example, and when to use each stru
 
 ---
 
+## Initialize with starting values
+
+Use a literal or constructor when the values are already known.
+
+```typescript
+// Array
+const nums: number[] = [10, 20, 30];
+
+// Plain object / Record
+const roman: Record<string, number> = {
+  I: 1,
+  V: 5,
+  X: 10,
+};
+
+// Map: array of [key, value] pairs
+const romanMap = new Map<string, number>([
+  ["I", 1],
+  ["V", 5],
+  ["X", 10],
+]);
+
+// Set
+const seen = new Set<string>(["I", "V", "X"]);
+```
+
+- `roman["I"]` and `romanMap.get("I")` both return `5`.
+- `Map.get` returns `number | undefined`, so check the result before using it.
+- A `Map` key and the lookup value must be the same type. `s[i]` is a `string`, so string keys match.
+
+---
+
 ## 1. Array
 
 **Definition:** An ordered, index-based collection of elements stored in contiguous memory. Access by index is O(1); insert/delete in the middle is O(n).

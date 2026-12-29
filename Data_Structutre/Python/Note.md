@@ -4,6 +4,34 @@ A practical reference: definition, Python example, and when to use each structur
 
 ---
 
+## Initialize with starting values
+
+Use a literal when the values are already known.
+
+```python
+# List
+nums = [10, 20, 30]
+
+# Dict
+roman = {
+    "I": 1,
+    "V": 5,
+    "X": 10,
+}
+
+# Set
+seen = {"I", "V", "X"}
+
+# Tuple
+pair = (1, 2)
+```
+
+- `roman["I"]` and `roman.get("I")` both return `5`.
+- `dict.get` returns `None` when the key is missing.
+- An empty `{}` is a dict. An empty set is `set()`.
+
+---
+
 ## 1. List (Array)
 
 **Definition:** An ordered, index-based collection of elements. Access by index is O(1); insert/delete in the middle is O(n). Python’s built-in dynamic array is `list`.
