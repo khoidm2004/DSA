@@ -124,13 +124,76 @@ public:
 
 - Same digit-reverse approach. Use integer division carefully (`Math.floor(x / 10)`).
 
+```Ts
+function isPalindrome(x: number): boolean {
+  var test = 0;
+  var temp = x;
+  if (x < 0) return false;
+  else if (x >= 0 && x < 10) return true;
+
+  while (x > 0) {
+    test = test * 10 + (x % 10);
+    x = Math.floor(x / 10);
+  }
+
+  if (test == temp) {
+    return true;
+  }
+
+  return false;
+}
+```
+
 ### Python
 
 - Same digit-reverse approach. Use `x // 10` and `x % 10`.
 
+```Python
+class Solution:
+    def isPalindrome(self, x: int) -> bool:
+        rev = 0;
+        temp = x;
+        if (x<0):
+            return False
+        elif ( x <= 0 and x < 10):
+            return True
+
+        while (x>0):
+            rev = rev*10 + (x % 10)
+            x = x//10
+            print(x)
+
+        return rev == temp
+```
+
 ### C++
 
 - Same digit-reverse approach. Use `x / 10` and `x % 10`. Watch overflow if reversing into `int`.
+
+```cpp
+#include <cmath>
+
+class Solution {
+public:
+    bool isPalindrome(int x) {
+        if(x < 0) return false;
+        else if (x >= 0 && x < 10) return true;
+
+        long int rev = 0;
+        long int temp = x;
+
+        while (x > 0) {
+            rev = rev * 10 + (x % 10);
+            x = floor(x / 10);
+        }
+
+        if (rev == temp){
+            return true;
+        }
+        return false;
+    }
+};
+```
 
 ## 3. Roman Integer
 
