@@ -66,11 +66,41 @@ for (const [key, value] of new Map([["a", 1], ["b", 2]])) {
   console.log(key, value);
 }
 
+// Map children on the current node
+// [char, child] unpacks each [key, value] pair
+class TrieNode {
+  children = new Map<string, TrieNode>();
+}
+
+let current = new TrieNode();
+current.children.set("f", new TrieNode());
+
+for (const [char, child] of current.children) {
+  console.log(char, child); // "f", the child node
+  current = child; // move to the next node
+}
+
+// Keys only / values only
+const node = new TrieNode();
+node.children.set("l", new TrieNode());
+
+for (const key of node.children.keys()) {
+  console.log(key); // "l"
+}
+for (const child of node.children.values()) {
+  console.log(child);
+}
+
 // Need index? use entries()
 for (const [i, n] of nums.entries()) {
   console.log(i, n);
 }
 ```
+
+**Loop a `Map`:**
+- `for (const [key, value] of map)` walks every pair.
+- `map` is the collection you want **now**. Inside a tree walk, use `current.children`, then update `current` to `child`.
+- `for (const [char, child] of this.root.children)` always reads the root, so the walk never moves to the next level.
 
 **When to use:**
 - Read every element without caring about index
@@ -265,7 +295,56 @@ nums.findIndex((n) => n > 3);     // 3
 
 ---
 
-## 9. Recursion (as an operation pattern)
+## 9. `reduce`
+
+**Definition:** Walks an array and folds every element into **one** result. The callback receives the value built so far and the current element, then returns the next value.
+
+```typescript
+array.reduce((accumulator, current, index, array) => nextAccumulator, initialValue);
+```
+
+**Example:**
+
+```typescript
+const nums = [1, 2, 3, 4];
+
+// Sum — start from 0
+const sum = nums.reduce((total, n) => total + n, 0); // 10
+
+// Max
+const max = nums.reduce((best, n) => (n > best ? n : best), nums[0]); // 4
+
+// Count
+const words = ["flow", "flower", "flight"];
+const lengths = words.reduce((count, word) => count + word.length, 0); // 16
+
+// Build an object
+const freq = words.reduce<Record<string, number>>((map, word) => {
+  map[word] = (map[word] ?? 0) + 1;
+  return map;
+}, {});
+
+// Build a Map
+const indexByWord = words.reduce((map, word, i) => {
+  map.set(word, i);
+  return map;
+}, new Map<string, number>());
+```
+
+**When to use:**
+- Turn a list into one number, string, object, or `Map`
+- Sum, product, min, max, frequency counts
+- Prefer a simple `for` loop when the body has several steps or early `break`
+
+**Notes:**
+- Always pass the initial value. Without it, `reduce` uses the first element and throws on an empty array.
+- Return the accumulator from the callback. Forgetting `return map` makes the next step `undefined`.
+- `reduce` cannot `break`. Use a `for` loop when you need to stop early.
+- The accumulator type should match the initial value: `0` for a sum, `{}` for an object, `new Map()` for a map.
+
+---
+
+## 10. Recursion (as an operation pattern)
 
 **Definition:** A function calling itself with a smaller/closer-to-base case. Often replaces explicit stacks/loops for trees.
 
@@ -302,7 +381,8 @@ function dfs(node: string, graph: Map<string, string[]>, visited: Set<string>) {
 | `forEach` | Array elements | Yes (2nd arg) | No | Simple side effects |
 | `while` | Until condition false | Manual | Yes | Unknown length / BFS |
 | `do...while` | At least once | Manual | Yes | Must run once first |
-| `map`/`filter`/`reduce` | Array | Yes in callback | No* | Transforms / aggregates |
+| `map` / `filter` | Array | Yes in callback | No* | Transforms |
+| `reduce` | Array | Yes in callback | No | Fold to one value |
 | `some`/`every`/`find` | Array | Yes in callback | Early exit built-in | Search / predicates |
 | Recursion | Call stack | N/A | via return | Trees, DFS |
 
@@ -316,9 +396,11 @@ function dfs(node: string, graph: Map<string, string[]>, visited: Set<string>) {
 |------|--------|
 | Index + value | Indexed `for` or `for...of` + `.entries()` |
 | Values only | `for...of` |
+| `Map` pairs | `for (const [key, value] of map)` |
+| Current tree node children | `for (const [char, child] of current.children)` |
 | Stop early when found | `for` / `for...of` + `break`, or `find` / `some` |
 | Transform → new array | `map` / `filter` |
-| Aggregate to one value | `reduce` (or simple `for`) |
+| Aggregate to one value | `reduce` with an initial value, or a simple `for` |
 | Unknown iterations | `while` |
 | Object keys | `Object.keys` / `Object.entries` (or careful `for...in`) |
 | Tree / graph walk | Recursion or `while` + stack/queue |
