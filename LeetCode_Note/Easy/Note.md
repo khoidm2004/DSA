@@ -297,75 +297,136 @@ public:
 ## 14. Longest Common Prefix
 
 - Solution 1: Trie (Prefix tree) O(m\*n) m length of word, n number of words
-- Solution 2: Take first word as prefix then trim until the prefix matches the start of every word - O(m\*n)
+- Solution 2: Take shortest word as prefix then trim until the prefix matches the start of every word - O(m\*n)
 
 ### TypeScript
 
 ```ts
 class TrieNode {
-  children: Map<string, TrieNode> = new Map();
+  children = new Map<string, TrieNode>();
   isEnd = false;
 }
 
-function longestCommonPrefix(strs: string[]): string {
-  const root = new TrieNode();
+class Trie {
+  private root = new TrieNode();
 
-  for (const str of strs) {
-    let node = root;
-    for (const char of str) {
-      let next = node.children.get(char);
-      if (!next) {
-        next = new TrieNode();
-        node.children.set(char, next);
+  insert(str: string) {
+    let current = this.root;
+    for (let i = 0; i < str.length; i++) {
+      if (!current.children.has(str[i])) {
+        current.children.set(str[i], new TrieNode());
+        current = current.children.get(str[i])!;
+      } else {
+        current = current.children.get(str[i])!;
       }
-      node = next;
     }
-    node.isEnd = true;
+    current.isEnd = true;
   }
 
-  let prefix = "";
-  let node = root;
-  while (node.children.size === 1 && node.isEnd !== true) {
-    const [char, next] = [...node.children][0];
-    prefix += char;
-    node = next;
+  longestPrefix(): string {
+    var pre = "";
+    var current = this.root;
+    while (!current.isEnd && current.children.size == 1) {
+      for (const [char, child] of current.children) {
+        pre += char;
+        current = child;
+      }
+    }
+    return pre;
+  }
+}
+
+function longestCommonPrefix(strs: string[]): string {
+  const trie = new Trie();
+  for (let i = 0; i < strs.length; i++) {
+    trie.insert(strs[i]);
   }
 
+  var prefix = trie.longestPrefix();
   return prefix;
 }
 ```
 
-- Solution 2: Take first word as prefix then trim till `indexOf === 0`
+- Solution 2: Take shortest word as prefix then trim then check with `startsWith`
+
+```ts
+function longestCommonPrefix(strs: string[]): string {
+  var shortest = strs.reduce((min, curr) =>
+    curr.length < min.length ? curr : min,
+  );
+
+  var prefix = shortest;
+  for (let word of strs) {
+    while (!word.startsWith(prefix)) {
+      prefix = prefix.slice(0, prefix.length - 1);
+    }
+  }
+  return prefix;
+}
+```
 
 ### Python
+
+- Solution 1: Prefix Tree
 
 ```python
 class TrieNode:
     def __init__(self):
         self.children = {}
-        self.is_end = False
+        self.isEnd = False
 
-def longestCommonPrefix(strs: list[str]) -> str:
-    root = TrieNode()
 
-    for s in strs:
-        node = root
-        for ch in s:
-            if ch not in node.children:
-                node.children[ch] = TrieNode()
-            node = node.children[ch]
-        node.is_end = True
+class Trie:
+    def __init__(self):
+        self._root = TrieNode()
 
-    prefix = ""
-    node = root
-    while len(node.children) == 1 and not node.is_end:
-        ch, node = next(iter(node.children.items()))
-        prefix += ch
+    def insert(self, string: str) -> None:
+        current = self._root
+        for i in string:
+            if i not in current.children:
+                current.children[i] = TrieNode()
+                current = current.children.get(i)
+            else:
+                current = current.children.get(i)
+        current.isEnd = True
 
-    return prefix
+    def longestPre(self) -> str:
+        current = self._root
+        pre = ""
+        while len(current.children) == 1 and current.isEnd == False:
+            for char, node in current.children.items():
+                pre += char
+                current = node
+        return pre
+
+
+class Solution:
+    def __init__(self):
+        self._trie = Trie()
+
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        for i in strs:
+            if i == "":
+                return ""
+            else:
+                self._trie.insert(i)
+
+        prefix = self._trie.longestPre()
+        return prefix
 ```
 
 - Solution 2: Take first word as prefix then trim till `.startswith(prefix)` is true for every word
+
+```python
+class Solution:
+    def longestCommonPrefix(self, strs: list[str]) -> str:
+        shortest = min(strs, key=len)
+        prefix = shortest
+        for i in strs:
+            while not i.startswith(prefix):
+                prefix = prefix[:-1]
+        return prefix
+```
 
 ### C++
 
@@ -374,38 +435,84 @@ def longestCommonPrefix(strs: list[str]) -> str:
 #include <unordered_map>
 #include <vector>
 
-struct TrieNode {
-  std::unordered_map<char, TrieNode*> children;
+class TrieNode {
+public:
+  std::unordered_map<char, TrieNode *> children;
   bool isEnd = false;
 };
 
-std::string longestCommonPrefix(std::vector<std::string>& strs) {
-  TrieNode* root = new TrieNode();
+class Trie {
+private:
+  TrieNode *root = new TrieNode();
 
-  for (const std::string& str : strs) {
-    TrieNode* node = root;
-    for (char ch : str) {
-      if (!node->children.count(ch)) {
-        node->children[ch] = new TrieNode();
+public:
+  void insert(std::string word) {
+    TrieNode *current = root;
+    for (int i = 0; i < word.size(); i++) {
+      char ch = word[i];
+      if (current->children.count(ch) == 0) {
+        current->children[ch] = new TrieNode();
       }
-      node = node->children[ch];
+      current = current->children[ch];
     }
-    node->isEnd = true;
-  }
+    current->isEnd = true;
+  };
 
-  std::string prefix;
-  TrieNode* node = root;
-  while (node->children.size() == 1 && node->isEnd != true) {
-    auto it = node->children.begin();
-    prefix += it->first;
-    node = it->second;
+  std::string longestPre() {
+    TrieNode *current = root;
+    std::string pre = "";
+    while (current->children.size() == 1 && current->isEnd == false) {
+      for (const auto &[ch, node] : current->children) {
+        pre += ch;
+        current = node;
+      }
+    }
+    return pre;
   }
+};
 
-  return prefix;
-}
+class Solution {
+private:
+  Trie *trie = new Trie();
+
+public:
+  std::string longestCommonPrefix(std::vector<std::string> &strs) {
+    std::string prefix = "";
+    for (int i = 0; i < strs.size(); i++) {
+      if (strs[i].size() == 0) {
+        return "";
+      }
+      trie->insert(strs[i]);
+    }
+    prefix = trie->longestPre();
+    return prefix;
+  }
+};
 ```
 
 - Solution 2: Take first word as prefix then trim till `find(prefix) == 0`
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+
+class Solution {
+
+public:
+  std::string longestCommonPrefix(std::vector<std::string> &strs) {
+    std::string prefix = strs[0];
+
+    for (int i = 0; i < strs.size(); i++) {
+      while (strs[i].find(prefix) != 0) {
+        prefix = prefix.substr(0, prefix.size() - 1);
+      }
+    }
+
+    return prefix;
+  }
+};
+```
 
 ## 20. Valid Parentheses
 
