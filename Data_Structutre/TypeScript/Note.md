@@ -26,6 +26,18 @@ const romanMap = new Map<string, number>([
   ["X", 10],
 ]);
 
+// Map or Record with close → open pairs (Valid Parentheses)
+const pairs = new Map<string, string>([
+  [")", "("],
+  ["]", "["],
+  ["}", "{"],
+]);
+const pairsRecord: Record<string, string> = {
+  ")": "(",
+  "]": "[",
+  "}": "{",
+};
+
 // Set
 const seen = new Set<string>(["I", "V", "X"]);
 ```
@@ -43,68 +55,75 @@ const seen = new Set<string>(["I", "V", "X"]);
 **Example:**
 
 ```typescript
+// Init with known values
 const nums: number[] = [10, 20, 30];
+const matrix: number[][] = [
+  [1, 2],
+  [3, 4],
+];
 
 // Access
-nums[0];                         // 10
-nums.length;                     // 3
+nums[0]; // 10
+nums.length; // 3
 
 // Ends — add / remove
-nums.push(40);                   // [10, 20, 30, 40]  add back   O(1)
-nums.pop();                      // 40 → [10, 20, 30] remove back O(1)
-nums.unshift(5);                 // [5, 10, 20, 30]   add front  O(n)
-nums.shift();                    // 5  → [10, 20, 30] remove front O(n)
+nums.push(40); // [10, 20, 30, 40]  add back   O(1)
+nums.pop(); // 40 → [10, 20, 30] remove back O(1)
+nums.unshift(5); // [5, 10, 20, 30]   add front  O(n)
+nums.shift(); // 5  → [10, 20, 30] remove front O(n)
 
 // Middle
-nums.splice(1, 1);               // remove 1 item at index 1
+nums.splice(1, 1); // remove 1 item at index 1
 
 // Find index
 const arr = [10, 20, 30, 20];
-arr.indexOf(20);                 // 1
-arr.lastIndexOf(20);             // 3
-arr.findIndex(n => n > 15);      // 1
-arr.findLastIndex(n => n > 15);  // 3
+arr.indexOf(20); // 1
+arr.lastIndexOf(20); // 3
+arr.findIndex((n) => n > 15); // 1
+arr.findLastIndex((n) => n > 15); // 3
 
 // Reverse
 const a = [1, 2, 3];
-a.reverse();                     // [3, 2, 1] — mutates same array
+a.reverse(); // [3, 2, 1] — mutates same array
 const b = [1, 2, 3];
-b.toReversed();                  // [3, 2, 1] — new array
-[...b].reverse();                // [3, 2, 1] — copy then reverse
+b.toReversed(); // [3, 2, 1] — new array
+[...b].reverse(); // [3, 2, 1] — copy then reverse
 
 // Stack (fast) vs queue-on-array (shift is slow)
 const stack = [1, 2, 3];
 stack.push(4);
-stack.pop();                     // LIFO — O(1)
+stack.pop(); // LIFO — O(1)
 
 const queue = [1, 2, 3];
-queue.push(4);                   // enqueue
-queue.shift();                   // dequeue — works, but O(n)
+queue.push(4); // enqueue
+queue.shift(); // dequeue — works, but O(n)
 ```
 
 **Useful methods:**
 
-| Method | What it does | Mutates? | Returns | Time |
-|--------|--------------|----------|---------|------|
-| `arr[i]` / `length` | Access / size | No | Value / number | O(1) |
-| `push(item)` | Add to **back** | Yes | New length | O(1) |
-| `pop()` | Remove from **back** | Yes | Removed item | O(1) |
-| `unshift(item)` | Add to **front** | Yes | New length | O(n) |
-| `shift()` | Remove from **front** | Yes | Removed item | O(n) |
-| `splice(i, n)` | Insert/remove at index | Yes | Removed items | O(n) |
-| `indexOf(value)` | First index of value | No | Index or `-1` | O(n) |
-| `lastIndexOf(value)` | Last index of value | No | Index or `-1` | O(n) |
-| `findIndex(fn)` | First index matching `fn` | No | Index or `-1` | O(n) |
-| `findLastIndex(fn)` | Last index matching `fn` | No | Index or `-1` | O(n) |
-| `reverse()` | Reverse in place | Yes | Same array | O(n) |
-| `toReversed()` | Reverse copy | No | New array | O(n) |
+| Method               | What it does              | Mutates? | Returns        | Time |
+| -------------------- | ------------------------- | -------- | -------------- | ---- |
+| `arr[i]` / `length`  | Access / size             | No       | Value / number | O(1) |
+| `push(item)`         | Add to **back**           | Yes      | New length     | O(1) |
+| `pop()`              | Remove from **back**      | Yes      | Removed item   | O(1) |
+| `unshift(item)`      | Add to **front**          | Yes      | New length     | O(n) |
+| `shift()`            | Remove from **front**     | Yes      | Removed item   | O(n) |
+| `splice(i, n)`       | Insert/remove at index    | Yes      | Removed items  | O(n) |
+| `indexOf(value)`     | First index of value      | No       | Index or `-1`  | O(n) |
+| `lastIndexOf(value)` | Last index of value       | No       | Index or `-1`  | O(n) |
+| `findIndex(fn)`      | First index matching `fn` | No       | Index or `-1`  | O(n) |
+| `findLastIndex(fn)`  | Last index matching `fn`  | No       | Index or `-1`  | O(n) |
+| `reverse()`          | Reverse in place          | Yes      | Same array     | O(n) |
+| `toReversed()`       | Reverse copy              | No       | New array      | O(n) |
 
 **Notes:**
+
 - Prefer `pop` over `shift` when possible — `shift`/`unshift` reindex every element (**O(n)**).
 - `reverse()` changes order but keeps the **same reference** (`original === result` is `true`). Use `toReversed()` or `[...arr].reverse()` to keep the original.
 - `push`/`pop` → stack (LIFO). `push`/`shift` → simple queue (FIFO, but dequeue is O(n)).
 
 **Usage:**
+
 - Indexed lists and iteration
 - Stacks (`push`/`pop`) and simple queues (`push`/`shift`)
 - Finding positions, reversing order, dynamic collections
@@ -120,70 +139,74 @@ queue.shift();                   // dequeue — works, but O(n)
 **Example:**
 
 ```typescript
+// Init with known values
 const s = "Hello";
-s.length;        // 5
-s[0];            // "H"
-s[1];            // "e"
+const word = "catalogue";
+s.length; // 5
+s[0]; // "H"
+s[1]; // "e"
 
 // Strings are immutable — methods return NEW strings
 const t = s.toLowerCase(); // "hello"
-console.log(s);            // "Hello" — original unchanged
+console.log(s); // "Hello" — original unchanged
 ```
 
 **Useful methods:**
 
-| Method | Description | Example | Typical time |
-|--------|-------------|---------|--------------|
-| `length` | Number of characters | `"hi".length` → `2` | O(1) |
-| `charAt(i)` / `s[i]` | Char at index | `"cat"[1]` → `"a"` | O(1) |
-| `indexOf(sub)` | First index of substring | `"hello".indexOf("ll")` → `2` | O(n·m) |
-| `lastIndexOf(sub)` | Last index of substring | `"aba".lastIndexOf("a")` → `2` | O(n·m) |
-| `includes(sub)` | Contains substring? | `"cat".includes("a")` → `true` | O(n·m) |
-| `startsWith(pre)` | Starts with prefix? | `"flower".startsWith("flow")` | O(m) |
-| `endsWith(suf)` | Ends with suffix? | `"flight".endsWith("ght")` | O(m) |
-| `slice(start, end?)` | Substring `[start, end)` | `"hello".slice(1, 4)` → `"ell"` | O(k) |
-| `substring(start, end?)` | Similar to `slice` | `"hello".substring(1, 4)` → `"ell"` | O(k) |
-| `split(sep)` | String → string array | `"a,b,c".split(",")` → `["a","b","c"]` | O(n) |
-| `join` *(on Array)* | Array → string | `["a","b"].join("-")` → `"a-b"` | O(n) |
-| `trim()` | Remove edge whitespace | `"  hi  ".trim()` → `"hi"` | O(n) |
-| `toLowerCase()` | Lowercase copy | `"Hi".toLowerCase()` → `"hi"` | O(n) |
-| `toUpperCase()` | Uppercase copy | `"Hi".toUpperCase()` → `"HI"` | O(n) |
-| `replace(a, b)` | Replace first match | `"aa".replace("a","b")` → `"ba"` | O(n) |
-| `replaceAll(a, b)` | Replace all matches | `"aa".replaceAll("a","b")` → `"bb"` | O(n) |
-| `repeat(n)` | Repeat string | `"ab".repeat(3)` → `"ababab"` | O(n·len) |
-| `padStart` / `padEnd` | Pad to length | `"5".padStart(3,"0")` → `"005"` | O(n) |
-| `concat` / `+` | Combine strings | `"a" + "b"` → `"ab"` | O(n) |
+| Method                   | Description              | Example                                | Typical time |
+| ------------------------ | ------------------------ | -------------------------------------- | ------------ |
+| `length`                 | Number of characters     | `"hi".length` → `2`                    | O(1)         |
+| `charAt(i)` / `s[i]`     | Char at index            | `"cat"[1]` → `"a"`                     | O(1)         |
+| `indexOf(sub)`           | First index of substring | `"hello".indexOf("ll")` → `2`          | O(n·m)       |
+| `lastIndexOf(sub)`       | Last index of substring  | `"aba".lastIndexOf("a")` → `2`         | O(n·m)       |
+| `includes(sub)`          | Contains substring?      | `"cat".includes("a")` → `true`         | O(n·m)       |
+| `startsWith(pre)`        | Starts with prefix?      | `"flower".startsWith("flow")`          | O(m)         |
+| `endsWith(suf)`          | Ends with suffix?        | `"flight".endsWith("ght")`             | O(m)         |
+| `slice(start, end?)`     | Substring `[start, end)` | `"hello".slice(1, 4)` → `"ell"`        | O(k)         |
+| `substring(start, end?)` | Similar to `slice`       | `"hello".substring(1, 4)` → `"ell"`    | O(k)         |
+| `split(sep)`             | String → string array    | `"a,b,c".split(",")` → `["a","b","c"]` | O(n)         |
+| `join` _(on Array)_      | Array → string           | `["a","b"].join("-")` → `"a-b"`        | O(n)         |
+| `trim()`                 | Remove edge whitespace   | `"  hi  ".trim()` → `"hi"`             | O(n)         |
+| `toLowerCase()`          | Lowercase copy           | `"Hi".toLowerCase()` → `"hi"`          | O(n)         |
+| `toUpperCase()`          | Uppercase copy           | `"Hi".toUpperCase()` → `"HI"`          | O(n)         |
+| `replace(a, b)`          | Replace first match      | `"aa".replace("a","b")` → `"ba"`       | O(n)         |
+| `replaceAll(a, b)`       | Replace all matches      | `"aa".replaceAll("a","b")` → `"bb"`    | O(n)         |
+| `repeat(n)`              | Repeat string            | `"ab".repeat(3)` → `"ababab"`          | O(n·len)     |
+| `padStart` / `padEnd`    | Pad to length            | `"5".padStart(3,"0")` → `"005"`        | O(n)         |
+| `concat` / `+`           | Combine strings          | `"a" + "b"` → `"ab"`                   | O(n)         |
 
 ```typescript
 const word = "catalogue";
 
-word.indexOf("log");       // 3
-word.includes("cat");      // true
-word.startsWith("cata");   // true
-word.endsWith("ogue");     // true
-word.slice(0, 3);          // "cat"
-word.split("");            // ["c","a","t","a","l","o","g","u","e"]
+word.indexOf("log"); // 3
+word.includes("cat"); // true
+word.startsWith("cata"); // true
+word.endsWith("ogue"); // true
+word.slice(0, 3); // "cat"
+word.split(""); // ["c","a","t","a","l","o","g","u","e"]
 
 // Reverse a string (strings have no .reverse())
 const reversed = word.split("").reverse().join(""); // "euogolatacs"
 // or: [...word].reverse().join("")
 
 // Common LeetCode patterns
-const chars = [..."flower"];     // char array for in-place style work
-const rebuilt = chars.join("");  // back to string
+const chars = [..."flower"]; // char array for in-place style work
+const rebuilt = chars.join(""); // back to string
 
 // Compare / sort
-"apple" < "banana";              // true (lexicographic)
-["dog", "cat"].sort();           // ["cat", "dog"]
+"apple" < "banana"; // true (lexicographic)
+["dog", "cat"].sort(); // ["cat", "dog"]
 ```
 
 **Important notes:**
+
 - **Immutable:** `s[0] = "x"` does nothing useful; use `slice` + concat or a char array.
 - Prefer `slice` over `substring` (clearer with negatives: `slice(-1)` = last char).
 - Building a string with `result += ch` in a loop can be **O(n²)**; prefer `chars.push` then `join("")` or a buffer pattern.
 - `for...of` iterates code units well for typical ASCII/BMP; for full Unicode graphemes, be careful with surrogate pairs.
 
 **Usage:**
+
 - Text processing, parsing, validation
 - Prefix / suffix checks (`startsWith` / `endsWith`)
 - Palindrome, anagram, LCP problems
@@ -198,6 +221,11 @@ const rebuilt = chars.join("");  // back to string
 **Example:**
 
 ```typescript
+// Init with known values (array as stack)
+const stackItems: string[] = ["(", "[", "{"];
+stackItems.push(")");
+stackItems.pop(); // ")"
+
 class Stack<T> {
   private items: T[] = [];
 
@@ -225,6 +253,7 @@ stack.pop(); // "b"
 ```
 
 **Usage:**
+
 - Undo/redo history
 - Expression parsing and bracket matching
 - DFS (depth-first search) call simulation
@@ -239,6 +268,11 @@ stack.pop(); // "b"
 **Example:**
 
 ```typescript
+// Init with known values
+const queueItems: number[] = [1, 2, 3];
+queueItems.push(4); // enqueue
+queueItems.shift(); // dequeue → 1
+
 class Queue<T> {
   private items: T[] = [];
 
@@ -266,6 +300,7 @@ queue.dequeue(); // 1
 ```
 
 **Usage:**
+
 - Task / job scheduling
 - BFS (breadth-first search)
 - Print / request queues
@@ -283,9 +318,12 @@ queue.dequeue(); // 1
 class ListNode<T> {
   constructor(
     public value: T,
-    public next: ListNode<T> | null = null
+    public next: ListNode<T> | null = null,
   ) {}
 }
+
+// Init with known values: 1 → 2 → 3
+const head = new ListNode(1, new ListNode(2, new ListNode(3)));
 
 class LinkedList<T> {
   head: ListNode<T> | null = null;
@@ -324,6 +362,7 @@ list.append(3); // [1, 2, 3]
 ```
 
 **Usage:**
+
 - Frequent insert/delete at the beginning
 - Implementing stacks, queues, LRU caches
 - When you do not need random index access
@@ -341,9 +380,18 @@ class DoublyNode<T> {
   constructor(
     public value: T,
     public prev: DoublyNode<T> | null = null,
-    public next: DoublyNode<T> | null = null
+    public next: DoublyNode<T> | null = null,
   ) {}
 }
+
+// Init with known values: 1 <-> 2 <-> 3
+const a = new DoublyNode(1);
+const b = new DoublyNode(2);
+const c = new DoublyNode(3);
+a.next = b;
+b.prev = a;
+b.next = c;
+c.prev = b;
 
 class DoublyLinkedList<T> {
   head: DoublyNode<T> | null = null;
@@ -370,6 +418,7 @@ class DoublyLinkedList<T> {
 ```
 
 **Usage:**
+
 - LRU / MRU caches
 - Browser history (forward & back)
 - Deques (double-ended queues)
@@ -392,8 +441,20 @@ class DoublyLinkedList<T> {
 **Example:**
 
 ```typescript
-// Create
+// Empty
 const userAges = new Map<string, number>();
+
+// Init with known pairs
+const pairs = new Map<string, string>([
+  [")", "("],
+  ["]", "["],
+  ["}", "{"],
+]);
+const roman: Record<string, number> = { I: 1, V: 5, X: 10 };
+
+pairs.get(")"); // "("
+pairs.has("]"); // true
+roman["I"]; // 1
 
 // Insert / update
 userAges.set("Alice", 30);
@@ -402,16 +463,16 @@ userAges.set("Alice", 31); // overwrites — keys are unique
 
 // Retrieve value by key
 userAges.get("Alice"); // 31
-userAges.get("Eve");   // undefined
+userAges.get("Eve"); // undefined
 
 // Check key exists
-userAges.has("Bob");   // true
+userAges.has("Bob"); // true
 
 // Delete
 userAges.delete("Bob"); // true
 
 // Size & clear
-userAges.size;          // 1
+userAges.size; // 1
 userAges.clear();
 
 // Iterate (preserves insertion order)
@@ -424,7 +485,7 @@ for (const [key, value] of scores) {
   console.log(key, value);
 }
 
-scores.keys();   // iterable of keys
+scores.keys(); // iterable of keys
 scores.values(); // iterable of values
 scores.entries(); // iterable of [key, value]
 
@@ -471,6 +532,7 @@ function fib(n: number): number {
 ```
 
 **Usage:**
+
 - Caching / memoization
 - Counting frequencies (char/word counts)
 - Fast lookups by ID or any key
@@ -480,7 +542,6 @@ function fib(n: number): number {
 
 ---
 
-
 ## 8. Hash Set (`Set`)
 
 **Definition:** Unordered collection of unique values. Average O(1) add, has, and delete.
@@ -488,6 +549,11 @@ function fib(n: number): number {
 **Example:**
 
 ```typescript
+// Init with known values
+const opens = new Set<string>(["(", "[", "{"]);
+const closes = new Set<string>([")", "]", "}"]);
+closes.has(")"); // true
+
 const ids = new Set<number>();
 ids.add(1);
 ids.add(2);
@@ -495,10 +561,11 @@ ids.add(1); // ignored — already present
 
 console.log(ids.has(2)); // true
 ids.delete(1);
-console.log(ids.size);   // 1
+console.log(ids.size); // 1
 ```
 
 **Usage:**
+
 - Removing duplicates
 - Membership checks
 - Visited-node tracking in graph algorithms
@@ -523,6 +590,7 @@ class TreeNode<T> {
   }
 }
 
+// Init with known values
 const root = new TreeNode("Company");
 const eng = new TreeNode("Engineering");
 const sales = new TreeNode("Sales");
@@ -533,6 +601,7 @@ eng.addChild(new TreeNode("Backend"));
 ```
 
 **Usage:**
+
 - File systems / folder trees
 - Org charts
 - DOM / UI component trees
@@ -554,6 +623,7 @@ class BinaryTreeNode<T> {
   constructor(public value: T) {}
 }
 
+// Init with known values
 const root = new BinaryTreeNode(1);
 root.left = new BinaryTreeNode(2);
 root.right = new BinaryTreeNode(3);
@@ -561,6 +631,7 @@ root.left.left = new BinaryTreeNode(4);
 ```
 
 **Usage:**
+
 - Foundation for BST, heaps, expression trees
 - Hierarchical binary relationships
 - Divide-and-conquer structures
@@ -618,14 +689,14 @@ class BST {
   }
 }
 
+// Init from known values
 const bst = new BST();
-bst.insert(50);
-bst.insert(30);
-bst.insert(70);
+for (const value of [50, 30, 70]) bst.insert(value);
 bst.search(30); // true
 ```
 
 **Usage:**
+
 - Sorted data with dynamic insert/delete
 - Range queries
 - Ordered maps/sets (when balanced)
@@ -639,6 +710,9 @@ bst.search(30); // true
 **Example (Min-Heap):**
 
 ```typescript
+// Init with known values, then insert one by one
+const heapValues = [5, 1, 3];
+
 class MinHeap {
   private data: number[] = [];
 
@@ -683,10 +757,7 @@ class MinHeap {
     if (r < this.data.length && this.data[r] < this.data[smallest])
       smallest = r;
     if (smallest !== i) {
-      [this.data[i], this.data[smallest]] = [
-        this.data[smallest],
-        this.data[i],
-      ];
+      [this.data[i], this.data[smallest]] = [this.data[smallest], this.data[i]];
       this.heapify(smallest);
     }
   }
@@ -697,13 +768,12 @@ class MinHeap {
 }
 
 const heap = new MinHeap();
-heap.insert(5);
-heap.insert(1);
-heap.insert(3);
+for (const value of heapValues) heap.insert(value);
 heap.extractMin(); // 1
 ```
 
 **Usage:**
+
 - Priority queues / task schedulers
 - Dijkstra’s / Prim’s algorithms
 - Top-K elements
@@ -718,6 +788,15 @@ heap.extractMin(); // 1
 **Example (Adjacency List):**
 
 ```typescript
+// Init with known adjacency list
+const adj: Record<string, string[]> = {
+  A: ["B", "C"],
+  B: ["D"],
+  C: [],
+  D: [],
+};
+adj["A"]; // ["B", "C"]
+
 class Graph {
   private adj = new Map<string, string[]>();
 
@@ -764,6 +843,7 @@ g.bfs("A"); // ["A", "B", "C", "D"]
 ```
 
 **Usage:**
+
 - Social networks / friendships
 - Maps & routing
 - Dependency graphs
@@ -840,14 +920,14 @@ class Trie {
   }
 }
 
+// Init from known words
 const trie = new Trie();
-trie.insert("cat");
-trie.insert("cats");
-trie.insert("catalogue");
-trie.insert("car");
+for (const word of ["cat", "cats", "catalogue", "car"]) {
+  trie.insert(word);
+}
 
-trie.search("cat");              // true — exact word?
-trie.startsWith("cat");          // true — any word with this prefix?
+trie.search("cat"); // true — exact word?
+trie.startsWith("cat"); // true — any word with this prefix?
 
 // Retrieve matching patterns automatically (autocomplete)
 trie.wordsWithPrefix("cat");
@@ -864,6 +944,7 @@ trie.getAllWords();
 ```
 
 **How auto-retrieve works:**
+
 1. Walk down the Trie following the prefix (`c → a → t`)
 2. From that node, DFS every branch
 3. Whenever `isEnd === true`, push the built string into the result
@@ -876,6 +957,7 @@ prefix "cat" lands here ↓
 ```
 
 **Usage:**
+
 - Autocomplete / typeahead (`wordsWithPrefix`)
 - Spell checkers
 - IP routing / dictionary lookup
@@ -890,6 +972,13 @@ prefix "cat" lands here ↓
 **Example:**
 
 ```typescript
+// Init with known values
+const dq: number[] = [1, 2, 3];
+dq.push(4); // push back
+dq.unshift(0); // push front
+dq.pop(); // pop back → 4
+dq.shift(); // pop front → 0
+
 class Deque<T> {
   private items: T[] = [];
 
@@ -925,6 +1014,7 @@ dq.popBack(); // 1
 ```
 
 **Usage:**
+
 - Sliding window maximum/minimum
 - Palindrome checks
 - Work-stealing schedulers
@@ -974,12 +1064,16 @@ class HashTable<V> {
   }
 }
 
+// Init with known pairs
 const table = new HashTable<number>();
-table.set("apple", 3);
+for (const [key, value] of Object.entries({ apple: 3, banana: 5 })) {
+  table.set(key, value);
+}
 table.get("apple"); // 3
 ```
 
 **Usage:**
+
 - Implementing `Map`/`Set` internals
 - Caching layers
 - Symbol tables in compilers
@@ -989,24 +1083,24 @@ table.get("apple"); // 3
 
 ## Summary Table
 
-| Data Structure       | Ordered? | Duplicates? | Avg Access | Avg Insert | Avg Delete | Best For                                      | TS Built-in      |
-|----------------------|----------|-------------|------------|------------|------------|-----------------------------------------------|------------------|
-| Array                | Yes      | Yes         | O(1)       | O(n)*      | O(n)*      | Indexed lists, iteration                      | `T[]`            |
-| String               | Yes      | Yes (chars) | O(1) char  | O(n)†      | O(n)†      | Text, parsing, prefix/suffix                  | `string`         |
-| Stack                | Yes      | Yes         | O(1) top   | O(1)       | O(1)       | Undo, DFS, parsing                            | via `Array`      |
-| Queue                | Yes      | Yes         | O(1) front | O(1)       | O(1)**     | BFS, scheduling                               | via `Array`      |
-| Linked List          | Yes      | Yes         | O(n)       | O(1)***    | O(1)***    | Frequent head insert/delete                   | custom           |
-| Doubly Linked List   | Yes      | Yes         | O(n)       | O(1)***    | O(1)***    | LRU cache, bidirectional walk                 | custom           |
-| Hash Map (`Map`)     | No****   | Keys unique | O(1)       | O(1)       | O(1)       | Key–value lookup, cache                       | `Map` / `Record` |
-| Hash Set (`Set`)     | No****   | No          | O(1)       | O(1)       | O(1)       | Uniqueness, membership                        | `Set`            |
-| Tree (N-ary)         | Hierarchical | Yes      | O(n)       | O(1) child | O(n)       | Hierarchies, FS, DOM                          | custom           |
-| Binary Tree          | Hierarchical | Yes      | O(n)       | O(1) child | O(n)       | Binary hierarchies                            | custom           |
-| BST                  | Sorted   | Policy      | O(log n)   | O(log n)   | O(log n)   | Sorted dynamic data                           | custom           |
-| Heap / Priority Queue| Partial  | Yes         | O(1) peek  | O(log n)   | O(log n)   | Priority tasks, Top-K                         | custom           |
-| Graph                | N/A      | Edges vary  | O(V+E)     | O(1) edge  | O(E)       | Networks, routing, deps                       | custom           |
-| Trie                 | Prefix   | N/A         | O(L)       | O(L)       | O(L)       | Autocomplete, dictionaries                    | custom           |
-| Deque                | Yes      | Yes         | O(1) ends  | O(1) ends  | O(1) ends  | Sliding window, both-end ops                  | custom           |
-| Hash Table           | No       | Keys unique | O(1)       | O(1)       | O(1)       | Associative arrays (low-level)                | custom / `Map`   |
+| Data Structure        | Ordered?     | Duplicates? | Avg Access | Avg Insert | Avg Delete | Best For                       | TS Built-in      |
+| --------------------- | ------------ | ----------- | ---------- | ---------- | ---------- | ------------------------------ | ---------------- |
+| Array                 | Yes          | Yes         | O(1)       | O(n)\*     | O(n)\*     | Indexed lists, iteration       | `T[]`            |
+| String                | Yes          | Yes (chars) | O(1) char  | O(n)†      | O(n)†      | Text, parsing, prefix/suffix   | `string`         |
+| Stack                 | Yes          | Yes         | O(1) top   | O(1)       | O(1)       | Undo, DFS, parsing             | via `Array`      |
+| Queue                 | Yes          | Yes         | O(1) front | O(1)       | O(1)\*\*   | BFS, scheduling                | via `Array`      |
+| Linked List           | Yes          | Yes         | O(n)       | O(1)\*\*\* | O(1)\*\*\* | Frequent head insert/delete    | custom           |
+| Doubly Linked List    | Yes          | Yes         | O(n)       | O(1)\*\*\* | O(1)\*\*\* | LRU cache, bidirectional walk  | custom           |
+| Hash Map (`Map`)      | No\*\*\*\*   | Keys unique | O(1)       | O(1)       | O(1)       | Key–value lookup, cache        | `Map` / `Record` |
+| Hash Set (`Set`)      | No\*\*\*\*   | No          | O(1)       | O(1)       | O(1)       | Uniqueness, membership         | `Set`            |
+| Tree (N-ary)          | Hierarchical | Yes         | O(n)       | O(1) child | O(n)       | Hierarchies, FS, DOM           | custom           |
+| Binary Tree           | Hierarchical | Yes         | O(n)       | O(1) child | O(n)       | Binary hierarchies             | custom           |
+| BST                   | Sorted       | Policy      | O(log n)   | O(log n)   | O(log n)   | Sorted dynamic data            | custom           |
+| Heap / Priority Queue | Partial      | Yes         | O(1) peek  | O(log n)   | O(log n)   | Priority tasks, Top-K          | custom           |
+| Graph                 | N/A          | Edges vary  | O(V+E)     | O(1) edge  | O(E)       | Networks, routing, deps        | custom           |
+| Trie                  | Prefix       | N/A         | O(L)       | O(L)       | O(L)       | Autocomplete, dictionaries     | custom           |
+| Deque                 | Yes          | Yes         | O(1) ends  | O(1) ends  | O(1) ends  | Sliding window, both-end ops   | custom           |
+| Hash Table            | No           | Keys unique | O(1)       | O(1)       | O(1)       | Associative arrays (low-level) | custom / `Map`   |
 
 \* Array insert/delete in the middle is O(n); append (`push`) is amortized O(1).  
 \*\* Array `shift` is O(n); use a linked-list or ring buffer for true O(1) dequeue.  
@@ -1019,17 +1113,17 @@ table.get("apple"); // 3
 
 ## Quick Decision Guide
 
-| Need                              | Prefer              |
-|-----------------------------------|---------------------|
-| Fast index access                 | Array               |
-| Text / characters                 | String              |
-| Unique values only                | Set                 |
-| Key → value lookup                | Map                 |
-| Undo / reverse order              | Stack               |
-| Process in arrival order          | Queue               |
-| Priority-based processing         | Heap                |
-| Prefix / autocomplete             | Trie                |
-| Relationships / networks          | Graph               |
-| Sorted inserts & searches         | BST (balanced)      |
-| Frequent insert at both ends      | Deque / Doubly LL   |
-| Cache with eviction (LRU)         | Map + Doubly LL     |
+| Need                         | Prefer            |
+| ---------------------------- | ----------------- |
+| Fast index access            | Array             |
+| Text / characters            | String            |
+| Unique values only           | Set               |
+| Key → value lookup           | Map               |
+| Undo / reverse order         | Stack             |
+| Process in arrival order     | Queue             |
+| Priority-based processing    | Heap              |
+| Prefix / autocomplete        | Trie              |
+| Relationships / networks     | Graph             |
+| Sorted inserts & searches    | BST (balanced)    |
+| Frequent insert at both ends | Deque / Doubly LL |
+| Cache with eviction (LRU)    | Map + Doubly LL   |

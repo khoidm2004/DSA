@@ -19,6 +19,9 @@ roman = {
     "X": 10,
 }
 
+# Dict with close → open pairs (Valid Parentheses)
+pairs = {")": "(", "]": "[", "}": "{"}
+
 # Set
 seen = {"I", "V", "X"}
 
@@ -26,6 +29,7 @@ seen = {"I", "V", "X"}
 pair = (1, 2)
 ```
 
+- Write `pairs = {")": "("}` with `:` between key and value, and `,` between pairs.
 - `roman["I"]` and `roman.get("I")` both return `5`.
 - `dict.get` returns `None` when the key is missing.
 - An empty `{}` is a dict. An empty set is `set()`.
@@ -39,7 +43,9 @@ pair = (1, 2)
 **Example:**
 
 ```python
+# Init with known values
 nums = [10, 20, 30]
+matrix = [[1, 2], [3, 4]]
 
 # Access
 nums[0]                          # 10
@@ -82,24 +88,26 @@ queue.pop(0)                     # dequeue — works, but O(n)
 
 **Useful methods:**
 
-| Method | What it does | Mutates? | Returns | Time |
-|--------|--------------|----------|---------|------|
-| `lst[i]` / `len(lst)` | Access / size | No | Value / number | O(1) |
-| `append(item)` | Add to **back** | Yes | `None` | O(1) |
-| `pop()` | Remove from **back** | Yes | Removed item | O(1) |
-| `insert(0, item)` | Add to **front** | Yes | `None` | O(n) |
-| `pop(0)` | Remove from **front** | Yes | Removed item | O(n) |
-| `pop(i)` / `del lst[i]` | Remove at index | Yes | Item / — | O(n) |
-| `index(value)` | First index of value | No | Index or error | O(n) |
-| `reverse()` | Reverse in place | Yes | `None` | O(n) |
-| `lst[::-1]` / `list(reversed(lst))` | Reverse copy | No | New list | O(n) |
+| Method                              | What it does          | Mutates? | Returns        | Time |
+| ----------------------------------- | --------------------- | -------- | -------------- | ---- |
+| `lst[i]` / `len(lst)`               | Access / size         | No       | Value / number | O(1) |
+| `append(item)`                      | Add to **back**       | Yes      | `None`         | O(1) |
+| `pop()`                             | Remove from **back**  | Yes      | Removed item   | O(1) |
+| `insert(0, item)`                   | Add to **front**      | Yes      | `None`         | O(n) |
+| `pop(0)`                            | Remove from **front** | Yes      | Removed item   | O(n) |
+| `pop(i)` / `del lst[i]`             | Remove at index       | Yes      | Item / —       | O(n) |
+| `index(value)`                      | First index of value  | No       | Index or error | O(n) |
+| `reverse()`                         | Reverse in place      | Yes      | `None`         | O(n) |
+| `lst[::-1]` / `list(reversed(lst))` | Reverse copy          | No       | New list       | O(n) |
 
 **Notes:**
+
 - Prefer `pop()` over `pop(0)` when possible — front ops reindex every element (**O(n)**).
 - `reverse()` mutates in place. Use `lst[::-1]` to keep the original.
 - `append`/`pop` → stack (LIFO). For FIFO, use `collections.deque`.
 
 **Usage:**
+
 - Indexed lists and iteration
 - Stacks (`append`/`pop`) and simple queues (`deque`)
 - Finding positions, reversing order, dynamic collections
@@ -115,7 +123,10 @@ queue.pop(0)                     # dequeue — works, but O(n)
 **Example:**
 
 ```python
+# Init with known values
 s = "Hello"
+word = "catalogue"
+
 len(s)       # 5
 s[0]         # "H"
 s[1]         # "e"
@@ -127,23 +138,23 @@ print(s)       # "Hello" — original unchanged
 
 **Useful methods:**
 
-| Method | Description | Example | Typical time |
-|--------|-------------|---------|--------------|
-| `len(s)` | Number of characters | `len("hi")` → `2` | O(1) |
-| `s[i]` | Char at index | `"cat"[1]` → `"a"` | O(1) |
-| `find(sub)` | First index of substring | `"hello".find("ll")` → `2` | O(n·m) |
-| `rfind(sub)` | Last index of substring | `"aba".rfind("a")` → `2` | O(n·m) |
-| `in` | Contains substring? | `"a" in "cat"` → `True` | O(n·m) |
-| `startswith(pre)` | Starts with prefix? | `"flower".startswith("flow")` | O(m) |
-| `endswith(suf)` | Ends with suffix? | `"flight".endswith("ght")` | O(m) |
-| `s[start:end]` | Substring `[start, end)` | `"hello"[1:4]` → `"ell"` | O(k) |
-| `split(sep)` | String → list | `"a,b,c".split(",")` → `["a","b","c"]` | O(n) |
-| `join` | List → string | `"-".join(["a","b"])` → `"a-b"` | O(n) |
-| `strip()` | Remove edge whitespace | `"  hi  ".strip()` → `"hi"` | O(n) |
-| `lower()` / `upper()` | Case copy | `"Hi".lower()` → `"hi"` | O(n) |
-| `replace(a, b)` | Replace all matches | `"aa".replace("a","b")` → `"bb"` | O(n) |
-| `*` | Repeat string | `"ab" * 3` → `"ababab"` | O(n·len) |
-| `+` / `f"..."` | Combine strings | `"a" + "b"` → `"ab"` | O(n) |
+| Method                | Description              | Example                                | Typical time |
+| --------------------- | ------------------------ | -------------------------------------- | ------------ |
+| `len(s)`              | Number of characters     | `len("hi")` → `2`                      | O(1)         |
+| `s[i]`                | Char at index            | `"cat"[1]` → `"a"`                     | O(1)         |
+| `find(sub)`           | First index of substring | `"hello".find("ll")` → `2`             | O(n·m)       |
+| `rfind(sub)`          | Last index of substring  | `"aba".rfind("a")` → `2`               | O(n·m)       |
+| `in`                  | Contains substring?      | `"a" in "cat"` → `True`                | O(n·m)       |
+| `startswith(pre)`     | Starts with prefix?      | `"flower".startswith("flow")`          | O(m)         |
+| `endswith(suf)`       | Ends with suffix?        | `"flight".endswith("ght")`             | O(m)         |
+| `s[start:end]`        | Substring `[start, end)` | `"hello"[1:4]` → `"ell"`               | O(k)         |
+| `split(sep)`          | String → list            | `"a,b,c".split(",")` → `["a","b","c"]` | O(n)         |
+| `join`                | List → string            | `"-".join(["a","b"])` → `"a-b"`        | O(n)         |
+| `strip()`             | Remove edge whitespace   | `"  hi  ".strip()` → `"hi"`            | O(n)         |
+| `lower()` / `upper()` | Case copy                | `"Hi".lower()` → `"hi"`                | O(n)         |
+| `replace(a, b)`       | Replace all matches      | `"aa".replace("a","b")` → `"bb"`       | O(n)         |
+| `*`                   | Repeat string            | `"ab" * 3` → `"ababab"`                | O(n·len)     |
+| `+` / `f"..."`        | Combine strings          | `"a" + "b"` → `"ab"`                   | O(n)         |
 
 ```python
 word = "catalogue"
@@ -168,11 +179,13 @@ sorted(["dog", "cat"])      # ["cat", "dog"]
 ```
 
 **Important notes:**
+
 - **Immutable:** `s[0] = "x"` raises `TypeError`; use slice + concat or a list of chars.
 - Building a string with `result += ch` in a loop can be **O(n²)**; prefer `chars.append` then `"".join(chars)`.
 - Prefer `find` over `index` when missing is possible (`find` returns `-1`, `index` raises).
 
 **Usage:**
+
 - Text processing, parsing, validation
 - Prefix / suffix checks (`startswith` / `endswith`)
 - Palindrome, anagram, LCP problems
@@ -187,6 +200,11 @@ sorted(["dog", "cat"])      # ["cat", "dog"]
 **Example:**
 
 ```python
+# Init with known values (list as stack)
+stack_items = ["(", "[", "{"]
+stack_items.append(")")
+stack_items.pop()  # ")"
+
 class Stack:
     def __init__(self):
         self.items = []
@@ -210,6 +228,7 @@ stack.pop()  # "b"
 ```
 
 **Usage:**
+
 - Undo/redo history
 - Expression parsing and bracket matching
 - DFS (depth-first search) call simulation
@@ -225,6 +244,11 @@ stack.pop()  # "b"
 
 ```python
 from collections import deque
+
+# Init with known values
+queue_items = deque([1, 2, 3])
+queue_items.append(4)     # enqueue
+queue_items.popleft()     # dequeue → 1
 
 class Queue:
     def __init__(self):
@@ -249,6 +273,7 @@ queue.dequeue()  # 1
 ```
 
 **Usage:**
+
 - Task / job scheduling
 - BFS (breadth-first search)
 - Print / request queues
@@ -267,6 +292,9 @@ class ListNode:
     def __init__(self, value, next=None):
         self.value = value
         self.next = next
+
+# Init with known values: 1 → 2 → 3
+head = ListNode(1, ListNode(2, ListNode(3)))
 
 class LinkedList:
     def __init__(self):
@@ -300,6 +328,7 @@ lst.append(3)  # [1, 2, 3]
 ```
 
 **Usage:**
+
 - Frequent insert/delete at the beginning
 - Implementing stacks, queues, LRU caches
 - When you do not need random index access
@@ -318,6 +347,12 @@ class DoublyNode:
         self.value = value
         self.prev = prev
         self.next = next
+
+# Init with known values: 1 <-> 2 <-> 3
+a = DoublyNode(1)
+b = DoublyNode(2)
+c = DoublyNode(3)
+a.next, b.prev, b.next, c.prev = b, a, c, b
 
 class DoublyLinkedList:
     def __init__(self):
@@ -345,6 +380,7 @@ class DoublyLinkedList:
 ```
 
 **Usage:**
+
 - LRU / MRU caches
 - Browser history (forward & back)
 - Deques (double-ended queues)
@@ -366,8 +402,16 @@ class DoublyLinkedList:
 **Example:**
 
 ```python
-# Create
+# Empty
 user_ages = {}
+
+# Init with known pairs
+pairs = {")": "(", "]": "[", "}": "{"}
+roman = {"I": 1, "V": 5, "X": 10}
+
+pairs[")"]      # "("
+")" in pairs    # True
+pairs.get("]")  # "["
 
 # Insert / update
 user_ages["Alice"] = 30
@@ -436,6 +480,7 @@ def fib(n: int) -> int:
 ```
 
 **Usage:**
+
 - Caching / memoization
 - Counting frequencies (char/word counts)
 - Fast lookups by ID or any hashable key
@@ -451,6 +496,11 @@ def fib(n: int) -> int:
 **Example:**
 
 ```python
+# Init with known values
+opens = {"(", "[", "{"}
+closes = {")", "]", "}"}
+print(")" in closes)  # True
+
 ids = set()
 ids.add(1)
 ids.add(2)
@@ -462,6 +512,7 @@ print(len(ids))  # 1
 ```
 
 **Usage:**
+
 - Removing duplicates
 - Membership checks
 - Visited-node tracking in graph algorithms
@@ -484,6 +535,7 @@ class TreeNode:
     def add_child(self, child):
         self.children.append(child)
 
+# Init with known values
 root = TreeNode("Company")
 eng = TreeNode("Engineering")
 sales = TreeNode("Sales")
@@ -494,6 +546,7 @@ eng.add_child(TreeNode("Backend"))
 ```
 
 **Usage:**
+
 - File systems / folder trees
 - Org charts
 - DOM / UI component trees
@@ -514,6 +567,7 @@ class BinaryTreeNode:
         self.left = None
         self.right = None
 
+# Init with known values
 root = BinaryTreeNode(1)
 root.left = BinaryTreeNode(2)
 root.right = BinaryTreeNode(3)
@@ -521,6 +575,7 @@ root.left.left = BinaryTreeNode(4)
 ```
 
 **Usage:**
+
 - Foundation for BST, heaps, expression trees
 - Hierarchical binary relationships
 - Divide-and-conquer structures
@@ -570,14 +625,15 @@ class BST:
             curr = curr.left if value < curr.value else curr.right
         return False
 
+# Init from known values
 bst = BST()
-bst.insert(50)
-bst.insert(30)
-bst.insert(70)
+for value in [50, 30, 70]:
+    bst.insert(value)
 bst.search(30)  # True
 ```
 
 **Usage:**
+
 - Sorted data with dynamic insert/delete
 - Range queries
 - Ordered maps/sets (when balanced)
@@ -593,6 +649,12 @@ bst.search(30)  # True
 ```python
 import heapq
 
+# Init with known values, then heapify
+heap = [5, 1, 3]
+heapq.heapify(heap)  # [1, 5, 3]
+heapq.heappop(heap)  # 1
+
+# Or start empty and push
 heap = []
 heapq.heappush(heap, 5)
 heapq.heappush(heap, 1)
@@ -647,6 +709,7 @@ class MinHeap:
 ```
 
 **Usage:**
+
 - Priority queues / task schedulers
 - Dijkstra’s / Prim’s algorithms
 - Top-K elements
@@ -662,6 +725,15 @@ class MinHeap:
 
 ```python
 from collections import deque
+
+# Init with known adjacency list
+adj = {
+    "A": ["B", "C"],
+    "B": ["D"],
+    "C": [],
+    "D": [],
+}
+adj["A"]  # ["B", "C"]
 
 class Graph:
     def __init__(self):
@@ -701,6 +773,7 @@ g.bfs("A")  # ["A", "B", "C", "D"]
 ```
 
 **Usage:**
+
 - Social networks / friendships
 - Maps & routing
 - Dependency graphs
@@ -769,11 +842,10 @@ class Trie:
     def get_all_words(self):
         return self.words_with_prefix("")
 
+# Init from known words
 trie = Trie()
-trie.insert("cat")
-trie.insert("cats")
-trie.insert("catalogue")
-trie.insert("car")
+for word in ["cat", "cats", "catalogue", "car"]:
+    trie.insert(word)
 
 trie.search("cat")              # True
 trie.starts_with("cat")         # True
@@ -781,11 +853,13 @@ trie.words_with_prefix("cat")   # ["cat", "cats", "catalogue"]
 ```
 
 **How auto-retrieve works:**
+
 1. Walk down the Trie following the prefix (`c → a → t`)
 2. From that node, DFS every branch
 3. Whenever `is_end is True`, push the built string into the result
 
 **Usage:**
+
 - Autocomplete / typeahead (`words_with_prefix`)
 - Spell checkers
 - IP routing / dictionary lookup
@@ -802,11 +876,11 @@ trie.words_with_prefix("cat")   # ["cat", "cats", "catalogue"]
 ```python
 from collections import deque
 
-# Built-in: true O(1) at both ends
-dq = deque()
-dq.append(1)       # push back
-dq.appendleft(0)   # push front
-dq.pop()           # pop back → 1
+# Init with known values
+dq = deque([1, 2, 3])
+dq.append(4)       # push back  → [1, 2, 3, 4]
+dq.appendleft(0)   # push front → [0, 1, 2, 3, 4]
+dq.pop()           # pop back  → 4
 dq.popleft()       # pop front → 0
 
 # Custom wrapper
@@ -834,6 +908,7 @@ class Deque:
 ```
 
 **Usage:**
+
 - Sliding window maximum/minimum
 - Palindrome checks
 - Work-stealing schedulers
@@ -878,12 +953,15 @@ class HashTable:
                 return v
         return None
 
+# Init with known pairs
 table = HashTable()
-table.set("apple", 3)
+for key, value in {"apple": 3, "banana": 5}.items():
+    table.set(key, value)
 table.get("apple")  # 3
 ```
 
 **Usage:**
+
 - Implementing `dict`/`set` internals
 - Caching layers
 - Symbol tables in compilers
@@ -893,24 +971,24 @@ table.get("apple")  # 3
 
 ## Summary Table
 
-| Data Structure       | Ordered? | Duplicates? | Avg Access | Avg Insert | Avg Delete | Best For                                      | Python Built-in        |
-|----------------------|----------|-------------|------------|------------|------------|-----------------------------------------------|------------------------|
-| List                 | Yes      | Yes         | O(1)       | O(n)*      | O(n)*      | Indexed lists, iteration                      | `list`                 |
-| String               | Yes      | Yes (chars) | O(1) char  | O(n)†      | O(n)†      | Text, parsing, prefix/suffix                  | `str`                  |
-| Stack                | Yes      | Yes         | O(1) top   | O(1)       | O(1)       | Undo, DFS, parsing                            | via `list`             |
-| Queue                | Yes      | Yes         | O(1) front | O(1)       | O(1)       | BFS, scheduling                               | `collections.deque`    |
-| Linked List          | Yes      | Yes         | O(n)       | O(1)***    | O(1)***    | Frequent head insert/delete                   | custom                 |
-| Doubly Linked List   | Yes      | Yes         | O(n)       | O(1)***    | O(1)***    | LRU cache, bidirectional walk                 | custom                 |
-| Dict (`dict`)        | No****   | Keys unique | O(1)       | O(1)       | O(1)       | Key–value lookup, cache                       | `dict`                 |
-| Set (`set`)          | No****   | No          | O(1)       | O(1)       | O(1)       | Uniqueness, membership                        | `set`                  |
-| Tree (N-ary)         | Hierarchical | Yes      | O(n)       | O(1) child | O(n)       | Hierarchies, FS, DOM                          | custom                 |
-| Binary Tree          | Hierarchical | Yes      | O(n)       | O(1) child | O(n)       | Binary hierarchies                            | custom                 |
-| BST                  | Sorted   | Policy      | O(log n)   | O(log n)   | O(log n)   | Sorted dynamic data                           | custom                 |
-| Heap / Priority Queue| Partial  | Yes         | O(1) peek  | O(log n)   | O(log n)   | Priority tasks, Top-K                         | `heapq`                |
-| Graph                | N/A      | Edges vary  | O(V+E)     | O(1) edge  | O(E)       | Networks, routing, deps                       | custom                 |
-| Trie                 | Prefix   | N/A         | O(L)       | O(L)       | O(L)       | Autocomplete, dictionaries                    | custom                 |
-| Deque                | Yes      | Yes         | O(1) ends  | O(1) ends  | O(1) ends  | Sliding window, both-end ops                  | `collections.deque`    |
-| Hash Table           | No       | Keys unique | O(1)       | O(1)       | O(1)       | Associative arrays (low-level)                | custom / `dict`        |
+| Data Structure        | Ordered?     | Duplicates? | Avg Access | Avg Insert | Avg Delete | Best For                       | Python Built-in     |
+| --------------------- | ------------ | ----------- | ---------- | ---------- | ---------- | ------------------------------ | ------------------- |
+| List                  | Yes          | Yes         | O(1)       | O(n)\*     | O(n)\*     | Indexed lists, iteration       | `list`              |
+| String                | Yes          | Yes (chars) | O(1) char  | O(n)†      | O(n)†      | Text, parsing, prefix/suffix   | `str`               |
+| Stack                 | Yes          | Yes         | O(1) top   | O(1)       | O(1)       | Undo, DFS, parsing             | via `list`          |
+| Queue                 | Yes          | Yes         | O(1) front | O(1)       | O(1)       | BFS, scheduling                | `collections.deque` |
+| Linked List           | Yes          | Yes         | O(n)       | O(1)\*\*\* | O(1)\*\*\* | Frequent head insert/delete    | custom              |
+| Doubly Linked List    | Yes          | Yes         | O(n)       | O(1)\*\*\* | O(1)\*\*\* | LRU cache, bidirectional walk  | custom              |
+| Dict (`dict`)         | No\*\*\*\*   | Keys unique | O(1)       | O(1)       | O(1)       | Key–value lookup, cache        | `dict`              |
+| Set (`set`)           | No\*\*\*\*   | No          | O(1)       | O(1)       | O(1)       | Uniqueness, membership         | `set`               |
+| Tree (N-ary)          | Hierarchical | Yes         | O(n)       | O(1) child | O(n)       | Hierarchies, FS, DOM           | custom              |
+| Binary Tree           | Hierarchical | Yes         | O(n)       | O(1) child | O(n)       | Binary hierarchies             | custom              |
+| BST                   | Sorted       | Policy      | O(log n)   | O(log n)   | O(log n)   | Sorted dynamic data            | custom              |
+| Heap / Priority Queue | Partial      | Yes         | O(1) peek  | O(log n)   | O(log n)   | Priority tasks, Top-K          | `heapq`             |
+| Graph                 | N/A          | Edges vary  | O(V+E)     | O(1) edge  | O(E)       | Networks, routing, deps        | custom              |
+| Trie                  | Prefix       | N/A         | O(L)       | O(L)       | O(L)       | Autocomplete, dictionaries     | custom              |
+| Deque                 | Yes          | Yes         | O(1) ends  | O(1) ends  | O(1) ends  | Sliding window, both-end ops   | `collections.deque` |
+| Hash Table            | No           | Keys unique | O(1)       | O(1)       | O(1)       | Associative arrays (low-level) | custom / `dict`     |
 
 \* List insert/delete in the middle is O(n); append is amortized O(1).  
 \*\*\* At a known node / head (not by value search).  
@@ -922,17 +1000,17 @@ table.get("apple")  # 3
 
 ## Quick Decision Guide
 
-| Need                              | Prefer              |
-|-----------------------------------|---------------------|
-| Fast index access                 | list                |
-| Text / characters                 | str                 |
-| Unique values only                | set                 |
-| Key → value lookup                | dict                |
-| Undo / reverse order              | Stack / list        |
-| Process in arrival order          | deque (queue)       |
-| Priority-based processing         | heapq               |
-| Prefix / autocomplete             | Trie                |
-| Relationships / networks          | Graph               |
-| Sorted inserts & searches         | BST (balanced)      |
-| Frequent insert at both ends      | deque / Doubly LL   |
-| Cache with eviction (LRU)         | OrderedDict / DLL   |
+| Need                         | Prefer            |
+| ---------------------------- | ----------------- |
+| Fast index access            | list              |
+| Text / characters            | str               |
+| Unique values only           | set               |
+| Key → value lookup           | dict              |
+| Undo / reverse order         | Stack / list      |
+| Process in arrival order     | deque (queue)     |
+| Priority-based processing    | heapq             |
+| Prefix / autocomplete        | Trie              |
+| Relationships / networks     | Graph             |
+| Sorted inserts & searches    | BST (balanced)    |
+| Frequent insert at both ends | deque / Doubly LL |
+| Cache with eviction (LRU)    | OrderedDict / DLL |

@@ -6,22 +6,46 @@ A practical reference: definition, C++ example, and when to use each structure.
 
 ## Initialize with starting values
 
-Use a brace initializer when the values are already known. Each map entry is a `{key, value}` pair.
+Use a brace initializer when the values are already known. Each map entry is a `{key, value}` pair. Each section below also has its own init example.
 
 ```cpp
+#include <deque>
+#include <list>
+#include <queue>
+#include <stack>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
-// Vector
+// 1. Vector
 std::vector<int> nums = {10, 20, 30};
 
-// Map with char keys — matches s[i]
+// 2. String
+std::string s = "([])";
+
+// 3. Stack — vector is easy to init; std::stack can wrap a deque
+std::vector<char> stackItems = {'(', '[', '{'};
+std::stack<char> st(std::deque<char>{'(', '[', '{'});
+
+// 4. Queue
+std::deque<int> queueItems = {1, 2, 3};
+
+// 6. Doubly linked list
+std::list<int> dll = {1, 2, 3};
+
+// 7. Map with char keys — matches s[i]
 std::unordered_map<char, int> romanMap = {
     {'I', 1},
     {'V', 5},
     {'X', 10},
+};
+
+// Map with close → open pairs (Valid Parentheses)
+std::unordered_map<char, char> pairs = {
+    {')', '('},
+    {']', '['},
+    {'}', '{'},
 };
 
 // Map with string keys
@@ -30,9 +54,26 @@ std::unordered_map<std::string, int> ages = {
     {"Bob", 25},
 };
 
-// Set
+// 8. Set
+std::unordered_set<char> opens = {'(', '[', '{'};
 std::unordered_set<int> seen = {1, 2, 3};
+
+// 12. Min-heap from known values
+std::vector<int> heapValues = {5, 1, 3};
+std::priority_queue<int, std::vector<int>, std::greater<int>> pq(
+    heapValues.begin(), heapValues.end());
+
+// 13. Graph adjacency list
+std::unordered_map<std::string, std::vector<std::string>> adj = {
+    {"A", {"B", "C"}},
+    {"B", {"D"}},
+};
+
+// 15. Deque
+std::deque<int> dq = {1, 2, 3};
 ```
+
+Linked list, trees, BST, trie, and custom hash table are built with nodes or `insert` / `set`. See the init example in each of those sections.
 
 - `romanMap['I']` returns `1`. The lookup key type must match the map key type.
 - `s[i]` is a `char`, so use `unordered_map<char, int>` and char keys like `'I'`.
@@ -45,6 +86,15 @@ std::unordered_set<int> seen = {1, 2, 3};
 
 **Definition:** An ordered, index-based collection of elements stored in contiguous memory. Access by index is O(1); insert/delete in the middle is O(n). Prefer `std::vector` for dynamic size; raw arrays/`std::array` for fixed size.
 
+**Init with known values:**
+
+```cpp
+#include <vector>
+
+std::vector<int> nums = {10, 20, 30};
+std::vector<std::vector<int>> matrix = {{1, 2}, {3, 4}};
+```
+
 **Example:**
 
 ```cpp
@@ -52,7 +102,9 @@ std::unordered_set<int> seen = {1, 2, 3};
 #include <algorithm>
 #include <iostream>
 
+// Init with known values
 std::vector<int> nums = {10, 20, 30};
+std::vector<std::vector<int>> matrix = {{1, 2}, {3, 4}};
 
 // Access
 nums[0];                         // 10
@@ -93,23 +145,25 @@ queue.erase(queue.begin());      // dequeue — works, but O(n)
 
 **Useful methods:**
 
-| Method | What it does | Mutates? | Returns | Time |
-|--------|--------------|----------|---------|------|
-| `v[i]` / `size()` | Access / size | No | Value / size | O(1) |
-| `push_back(item)` | Add to **back** | Yes | void | O(1)* |
-| `pop_back()` | Remove from **back** | Yes | void | O(1) |
-| `insert(begin, item)` | Add to **front** | Yes | iterator | O(n) |
-| `erase(begin)` | Remove from **front** | Yes | iterator | O(n) |
-| `erase(begin+i)` | Remove at index | Yes | iterator | O(n) |
-| `std::find` | First occurrence | No | iterator | O(n) |
-| `std::reverse` | Reverse in place | Yes | void | O(n) |
+| Method                | What it does          | Mutates? | Returns      | Time   |
+| --------------------- | --------------------- | -------- | ------------ | ------ |
+| `v[i]` / `size()`     | Access / size         | No       | Value / size | O(1)   |
+| `push_back(item)`     | Add to **back**       | Yes      | void         | O(1)\* |
+| `pop_back()`          | Remove from **back**  | Yes      | void         | O(1)   |
+| `insert(begin, item)` | Add to **front**      | Yes      | iterator     | O(n)   |
+| `erase(begin)`        | Remove from **front** | Yes      | iterator     | O(n)   |
+| `erase(begin+i)`      | Remove at index       | Yes      | iterator     | O(n)   |
+| `std::find`           | First occurrence      | No       | iterator     | O(n)   |
+| `std::reverse`        | Reverse in place      | Yes      | void         | O(n)   |
 
 **Notes:**
+
 - Prefer `pop_back` over `erase(begin)` — front ops shift every element (**O(n)**).
 - `push_back`/`pop_back` → stack (LIFO). For FIFO, use `std::queue` or `std::deque`.
 - `*` `push_back` is amortized O(1) (occasional reallocation).
 
 **Usage:**
+
 - Indexed lists and iteration
 - Stacks (`push_back`/`pop_back`) and simple queues (`deque`)
 - Finding positions, reversing order, dynamic collections
@@ -122,13 +176,24 @@ queue.erase(queue.begin());      // dequeue — works, but O(n)
 
 > Many methods feel similar to arrays (`find`, `substr`, `+=`).
 
+**Init with known values:**
+
+```cpp
+#include <string>
+
+std::string s = "([])";
+std::string word = "flower";
+```
+
 **Example:**
 
 ```cpp
 #include <string>
 #include <algorithm>
 
+// Init with known values
 std::string s = "Hello";
+std::string word = "catalogue";
 s.size();        // 5
 s[0];            // 'H'
 s[1];            // 'e'
@@ -141,17 +206,17 @@ std::transform(t.begin(), t.end(), t.begin(), ::tolower);
 
 **Useful methods:**
 
-| Method | Description | Example | Typical time |
-|--------|-------------|---------|--------------|
-| `size()` / `length()` | Number of characters | `"hi".size()` → `2` | O(1) |
-| `s[i]` / `at(i)` | Char at index | `"cat"[1]` → `'a'` | O(1) |
-| `find(sub)` | First index of substring | `"hello".find("ll")` → `2` | O(n·m) |
-| `rfind(sub)` | Last index of substring | `"aba".rfind("a")` → `2` | O(n·m) |
-| `find != npos` | Contains substring? | `s.find("a") != npos` | O(n·m) |
-| compare / starts with | Prefix check | `s.compare(0, pre.size(), pre) == 0` | O(m) |
-| `substr(pos, len)` | Substring | `"hello".substr(1, 3)` → `"ell"` | O(k) |
-| split (manual) | String → tokens | via `stringstream` / loops | O(n) |
-| `+` / `+=` / `append` | Combine | `"a" + "b"` → `"ab"` | O(n) |
+| Method                | Description              | Example                              | Typical time |
+| --------------------- | ------------------------ | ------------------------------------ | ------------ |
+| `size()` / `length()` | Number of characters     | `"hi".size()` → `2`                  | O(1)         |
+| `s[i]` / `at(i)`      | Char at index            | `"cat"[1]` → `'a'`                   | O(1)         |
+| `find(sub)`           | First index of substring | `"hello".find("ll")` → `2`           | O(n·m)       |
+| `rfind(sub)`          | Last index of substring  | `"aba".rfind("a")` → `2`             | O(n·m)       |
+| `find != npos`        | Contains substring?      | `s.find("a") != npos`                | O(n·m)       |
+| compare / starts with | Prefix check             | `s.compare(0, pre.size(), pre) == 0` | O(m)         |
+| `substr(pos, len)`    | Substring                | `"hello".substr(1, 3)` → `"ell"`     | O(k)         |
+| split (manual)        | String → tokens          | via `stringstream` / loops           | O(n)         |
+| `+` / `+=` / `append` | Combine                  | `"a" + "b"` → `"ab"`                 | O(n)         |
 
 ```cpp
 #include <string>
@@ -181,11 +246,13 @@ std::sort(words.begin(), words.end());     // {"cat", "dog"}
 ```
 
 **Important notes:**
+
 - C++ `std::string` **is mutable** (`s[0] = 'x'` works).
 - Prefer `+=` / `reserve` when building in a loop to avoid repeated reallocations.
 - `find` returns `std::string::npos` when not found.
 
 **Usage:**
+
 - Text processing, parsing, validation
 - Prefix / suffix checks
 - Palindrome, anagram, LCP problems
@@ -197,11 +264,32 @@ std::sort(words.begin(), words.end());     // {"cat", "dog"}
 
 **Definition:** Last-In, First-Out structure. Only the top element is accessible. Push and pop are O(1).
 
+**Init with known values:**
+
+```cpp
+#include <deque>
+#include <stack>
+#include <vector>
+
+// Vector as stack — easiest brace init
+std::vector<char> stackItems = {'(', '[', '{'};
+
+// std::stack from known values (C++17)
+std::stack<char> st(std::deque<char>{'(', '[', '{'});
+st.top();  // '{'
+```
+
 **Example:**
 
 ```cpp
 #include <stack>
 #include <string>
+#include <vector>
+
+// Init with known values (vector as stack)
+std::vector<char> stackItems = {'(', '[', '{'};
+stackItems.push_back(')');
+stackItems.pop_back();  // ')'
 
 // Built-in
 std::stack<std::string> st;
@@ -224,6 +312,7 @@ public:
 ```
 
 **Usage:**
+
 - Undo/redo history
 - Expression parsing and bracket matching
 - DFS (depth-first search) call simulation
@@ -235,10 +324,27 @@ public:
 
 **Definition:** First-In, First-Out structure. Enqueue at the back, dequeue from the front. Ideal for ordered processing.
 
+**Init with known values:**
+
+```cpp
+#include <deque>
+#include <queue>
+
+std::deque<int> queueItems = {1, 2, 3};
+std::queue<int> q(queueItems);
+q.front();  // 1
+```
+
 **Example:**
 
 ```cpp
+#include <deque>
 #include <queue>
+
+// Init with known values
+std::deque<int> queueItems = {1, 2, 3};
+queueItems.push_back(4);   // enqueue
+queueItems.pop_front();    // dequeue → 1
 
 std::queue<int> q;
 q.push(1);           // enqueue
@@ -260,6 +366,7 @@ public:
 ```
 
 **Usage:**
+
 - Task / job scheduling
 - BFS (breadth-first search)
 - Print / request queues
@@ -271,6 +378,14 @@ public:
 
 **Definition:** A sequence of nodes where each node holds a value and a pointer to the next (and optionally previous) node. Insert/delete at known positions is O(1); random access is O(n). STL: `std::forward_list` / `std::list`.
 
+**Init with known values:**
+
+```cpp
+// Needs ListNode from the example below
+// 1 → 2 → 3
+auto* head = new ListNode<int>(1, new ListNode<int>(2, new ListNode<int>(3)));
+```
+
 **Example:**
 
 ```cpp
@@ -280,6 +395,9 @@ struct ListNode {
   ListNode* next;
   ListNode(T v, ListNode* n = nullptr) : value(v), next(n) {}
 };
+
+// Init with known values: 1 → 2 → 3
+auto* head = new ListNode<int>(1, new ListNode<int>(2, new ListNode<int>(3)));
 
 template <typename T>
 class LinkedList {
@@ -303,6 +421,7 @@ public:
 ```
 
 **Usage:**
+
 - Frequent insert/delete at the beginning
 - Implementing stacks, queues, LRU caches
 - When you do not need random index access
@@ -313,13 +432,22 @@ public:
 
 **Definition:** Like a linked list, but each node has both `prev` and `next` pointers, allowing bidirectional traversal. STL: `std::list`.
 
+**Init with known values:**
+
+```cpp
+#include <list>
+
+std::list<int> dll = {1, 2, 3};
+```
+
 **Example:**
 
 ```cpp
 #include <list>
 
-std::list<int> dll;
-dll.push_back(1);
+// Init with known values
+std::list<int> dll = {1, 2, 3};
+dll.push_back(4);
 dll.push_front(0);
 dll.pop_back();
 
@@ -356,6 +484,7 @@ public:
 ```
 
 **Usage:**
+
 - LRU / MRU caches
 - Browser history (forward & back)
 - Deques (double-ended queues)
@@ -365,6 +494,7 @@ public:
 ## 7. Map / Unordered Map (Hash Map / Dictionary)
 
 **Definition:** A collection of **key → value** pairs. Each key is unique.
+
 - `std::unordered_map` — hash table, average **O(1)** lookup/insert/delete
 - `std::map` — balanced BST (red-black), **O(log n)**, keys sorted
 
@@ -376,6 +506,34 @@ public:
 | Key requirement | Hashable | Comparable (`<`) |
 | Best for | Fast lookup | Ordered traversal / ranges |
 
+**Init with known values:**
+
+```cpp
+#include <string>
+#include <unordered_map>
+
+// close → open, for Valid Parentheses
+std::unordered_map<char, char> pairs = {
+    {')', '('},
+    {']', '['},
+    {'}', '{'},
+};
+
+std::unordered_map<char, int> roman = {
+    {'I', 1},
+    {'V', 5},
+    {'X', 10},
+};
+
+std::unordered_map<std::string, int> scores = {
+    {"alice", 100},
+    {"bob", 90},
+};
+
+pairs[')'];       // '('
+pairs.count(']'); // 1
+```
+
 **Example:**
 
 ```cpp
@@ -384,11 +542,19 @@ public:
 
 std::unordered_map<std::string, int> userAges;
 
-// Start with known pairs
+// Init with known pairs
+std::unordered_map<char, char> pairs = {
+    {')', '('},
+    {']', '['},
+    {'}', '{'},
+};
 std::unordered_map<std::string, int> scores = {
     {"alice", 100},
     {"bob", 90},
 };
+
+pairs[')'];     // '('
+pairs.count(']');  // 1
 
 // Insert / update
 userAges["Alice"] = 30;
@@ -450,6 +616,7 @@ int fib(int n) {
 ```
 
 **Usage:**
+
 - Caching / memoization
 - Counting frequencies (char/word counts)
 - Fast lookups by ID or key
@@ -462,10 +629,27 @@ int fib(int n) {
 
 **Definition:** Collection of unique values. `unordered_set` average O(1) add/has/delete; `set` is ordered O(log n).
 
+**Init with known values:**
+
+```cpp
+#include <unordered_set>
+
+std::unordered_set<char> opens = {'(', '[', '{'};
+std::unordered_set<char> closes = {')', ']', '}'};
+std::unordered_set<int> seen = {1, 2, 3};
+
+closes.count(')');  // 1
+```
+
 **Example:**
 
 ```cpp
 #include <unordered_set>
+
+// Init with known values
+std::unordered_set<char> opens = {'(', '[', '{'};
+std::unordered_set<char> closes = {')', ']', '}'};
+closes.count(')');  // 1
 
 std::unordered_set<int> ids;
 std::unordered_set<int> ready = {1, 2, 3};
@@ -479,6 +663,7 @@ ids.size();                 // 1
 ```
 
 **Usage:**
+
 - Removing duplicates
 - Membership checks
 - Visited-node tracking in graph algorithms
@@ -489,6 +674,16 @@ ids.size();                 // 1
 ## 9. Tree (General / N-ary)
 
 **Definition:** Hierarchical structure of nodes with one root; each node has zero or more children. No cycles.
+
+**Init with known values:**
+
+```cpp
+// Needs TreeNode from the example below
+TreeNode* root = new TreeNode("Company");
+TreeNode* eng = new TreeNode("Engineering");
+root->addChild(eng);
+eng->addChild(new TreeNode("Frontend"));
+```
 
 **Example:**
 
@@ -503,6 +698,7 @@ struct TreeNode {
   void addChild(TreeNode* child) { children.push_back(child); }
 };
 
+// Init with known values
 TreeNode* root = new TreeNode("Company");
 TreeNode* eng = new TreeNode("Engineering");
 TreeNode* sales = new TreeNode("Sales");
@@ -513,6 +709,7 @@ eng->addChild(new TreeNode("Backend"));
 ```
 
 **Usage:**
+
 - File systems / folder trees
 - Org charts
 - DOM / UI component trees
@@ -523,6 +720,15 @@ eng->addChild(new TreeNode("Backend"));
 ## 10. Binary Tree
 
 **Definition:** A tree where each node has at most two children: left and right.
+
+**Init with known values:**
+
+```cpp
+// Needs BinaryTreeNode from the example below
+auto* root = new BinaryTreeNode<int>(1);
+root->left = new BinaryTreeNode<int>(2);
+root->right = new BinaryTreeNode<int>(3);
+```
 
 **Example:**
 
@@ -535,6 +741,7 @@ struct BinaryTreeNode {
   BinaryTreeNode(T v) : value(v) {}
 };
 
+// Init with known values
 auto* root = new BinaryTreeNode<int>(1);
 root->left = new BinaryTreeNode<int>(2);
 root->right = new BinaryTreeNode<int>(3);
@@ -542,6 +749,7 @@ root->left->left = new BinaryTreeNode<int>(4);
 ```
 
 **Usage:**
+
 - Foundation for BST, heaps, expression trees
 - Hierarchical binary relationships
 - Divide-and-conquer structures
@@ -551,6 +759,15 @@ root->left->left = new BinaryTreeNode<int>(4);
 ## 11. Binary Search Tree (BST)
 
 **Definition:** A binary tree where for every node: left subtree values < node value < right subtree values. Search, insert, delete average O(log n); worst O(n) if skewed. STL ordered containers (`map`/`set`) are balanced BSTs.
+
+**Init with known values:**
+
+```cpp
+// Needs BST from the example below
+BST bst;
+for (int value : {50, 30, 70}) bst.insert(value);
+bst.search(30);  // true
+```
 
 **Example:**
 
@@ -591,14 +808,14 @@ public:
   }
 };
 
+// Init from known values
 BST bst;
-bst.insert(50);
-bst.insert(30);
-bst.insert(70);
+for (int value : {50, 30, 70}) bst.insert(value);
 bst.search(30);  // true
 ```
 
 **Usage:**
+
 - Sorted data with dynamic insert/delete
 - Range queries
 - Ordered maps/sets (when balanced — prefer `std::map`/`std::set`)
@@ -609,6 +826,19 @@ bst.search(30);  // true
 
 **Definition:** A complete binary tree that satisfies the heap property (min-heap: parent ≤ children; max-heap: parent ≥ children). Get-min/max is O(1); insert/extract is O(log n). STL: `std::priority_queue` (max-heap by default).
 
+**Init with known values:**
+
+```cpp
+#include <functional>
+#include <queue>
+#include <vector>
+
+std::vector<int> heapValues = {5, 1, 3};
+std::priority_queue<int, std::vector<int>, std::greater<int>> pq(
+    heapValues.begin(), heapValues.end());
+pq.top();  // 1
+```
+
 **Example (Min-Heap):**
 
 ```cpp
@@ -616,13 +846,16 @@ bst.search(30);  // true
 #include <vector>
 #include <functional>
 
-// Min-heap via priority_queue
-std::priority_queue<int, std::vector<int>, std::greater<int>> pq;
-pq.push(5);
-pq.push(1);
-pq.push(3);
+// Init with known values
+std::vector<int> heapValues = {5, 1, 3};
+std::priority_queue<int, std::vector<int>, std::greater<int>> pq(
+    heapValues.begin(), heapValues.end());
 pq.top();   // 1
 pq.pop();
+
+// Or start empty and push
+std::priority_queue<int, std::vector<int>, std::greater<int>> emptyPq;
+emptyPq.push(5);
 
 // Custom MinHeap (array-backed)
 class MinHeap {
@@ -668,6 +901,7 @@ public:
 ```
 
 **Usage:**
+
 - Priority queues / task schedulers
 - Dijkstra’s / Prim’s algorithms
 - Top-K elements
@@ -679,6 +913,22 @@ public:
 
 **Definition:** A set of vertices (nodes) connected by edges. Can be directed/undirected, weighted/unweighted. Represented as adjacency list or matrix.
 
+**Init with known values:**
+
+```cpp
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+std::unordered_map<std::string, std::vector<std::string>> adj = {
+    {"A", {"B", "C"}},
+    {"B", {"D"}},
+    {"C", {}},
+    {"D", {}},
+};
+adj["A"];  // {"B", "C"}
+```
+
 **Example (Adjacency List):**
 
 ```cpp
@@ -687,6 +937,15 @@ public:
 #include <vector>
 #include <queue>
 #include <string>
+
+// Init with known adjacency list
+std::unordered_map<std::string, std::vector<std::string>> adj = {
+    {"A", {"B", "C"}},
+    {"B", {"D"}},
+    {"C", {}},
+    {"D", {}},
+};
+adj["A"];  // {"B", "C"}
 
 class Graph {
   std::unordered_map<std::string, std::vector<std::string>> adj;
@@ -734,6 +993,7 @@ g.bfs("A");  // {"A", "B", "C", "D"}
 ```
 
 **Usage:**
+
 - Social networks / friendships
 - Maps & routing
 - Dependency graphs
@@ -744,6 +1004,17 @@ g.bfs("A");  // {"A", "B", "C", "D"}
 ## 14. Trie (Prefix Tree)
 
 **Definition:** A tree where each edge represents a character; paths from root spell strings. Optimized for prefix search and autocomplete.
+
+**Init with known values:**
+
+```cpp
+// Needs Trie from the example below
+Trie trie;
+for (const std::string& word : {"cat", "cats", "catalogue", "car"}) {
+  trie.insert(word);
+}
+trie.search("cat");  // true
+```
 
 **Example:**
 
@@ -812,11 +1083,11 @@ private:
   }
 };
 
+// Init from known words
 Trie trie;
-trie.insert("cat");
-trie.insert("cats");
-trie.insert("catalogue");
-trie.insert("car");
+for (const std::string& word : {"cat", "cats", "catalogue", "car"}) {
+  trie.insert(word);
+}
 
 trie.search("cat");              // true
 trie.startsWith("cat");          // true
@@ -824,11 +1095,13 @@ trie.wordsWithPrefix("cat");     // {"cat", "cats", "catalogue"}
 ```
 
 **How auto-retrieve works:**
+
 1. Walk down the Trie following the prefix (`c → a → t`)
 2. From that node, DFS every branch
 3. Whenever `isEnd == true`, push the built string into the result
 
 **Usage:**
+
 - Autocomplete / typeahead (`wordsWithPrefix`)
 - Spell checkers
 - IP routing / dictionary lookup
@@ -840,15 +1113,26 @@ trie.wordsWithPrefix("cat");     // {"cat", "cats", "catalogue"}
 
 **Definition:** A queue that supports insert and remove at both ends in O(1). STL: `std::deque`.
 
+**Init with known values:**
+
+```cpp
+#include <deque>
+
+std::deque<int> dq = {1, 2, 3};
+dq.front();  // 1
+dq.back();   // 3
+```
+
 **Example:**
 
 ```cpp
 #include <deque>
 
-std::deque<int> dq;
-dq.push_back(1);     // push back
+// Init with known values
+std::deque<int> dq = {1, 2, 3};
+dq.push_back(4);     // push back
 dq.push_front(0);    // push front
-dq.pop_back();       // pop back → removes 1
+dq.pop_back();       // pop back → removes 4
 dq.pop_front();      // pop front → removes 0
 dq.front();
 dq.back();
@@ -867,6 +1151,7 @@ public:
 ```
 
 **Usage:**
+
 - Sliding window maximum/minimum
 - Palindrome checks
 - Work-stealing schedulers
@@ -879,6 +1164,16 @@ public:
 ## 16. Hash Table (custom / chaining)
 
 **Definition:** Maps keys to values via a hash function into buckets. Collisions handled by chaining or open addressing. Average O(1) ops. Prefer `std::unordered_map` in practice.
+
+**Init with known values:**
+
+```cpp
+// Needs HashTable from the example below
+HashTable<int> table;
+table.set("apple", 3);
+table.set("banana", 5);
+table.get("apple");  // 3
+```
 
 **Example:**
 
@@ -921,12 +1216,15 @@ public:
   }
 };
 
+// Init with known pairs
 HashTable<int> table;
 table.set("apple", 3);
+table.set("banana", 5);
 table.get("apple");  // 3
 ```
 
 **Usage:**
+
 - Implementing map/set internals
 - Caching layers
 - Symbol tables in compilers
@@ -936,25 +1234,25 @@ table.get("apple");  // 3
 
 ## Summary Table
 
-| Data Structure       | Ordered? | Duplicates? | Avg Access | Avg Insert | Avg Delete | Best For                                      | C++ Built-in / STL      |
-|----------------------|----------|-------------|------------|------------|------------|-----------------------------------------------|-------------------------|
-| Array / vector       | Yes      | Yes         | O(1)       | O(n)*      | O(n)*      | Indexed lists, iteration                      | `vector` / `array`      |
-| String               | Yes      | Yes (chars) | O(1) char  | O(n)†      | O(n)†      | Text, parsing, prefix/suffix                  | `string`                |
-| Stack                | Yes      | Yes         | O(1) top   | O(1)       | O(1)       | Undo, DFS, parsing                            | `stack` / `vector`      |
-| Queue                | Yes      | Yes         | O(1) front | O(1)       | O(1)       | BFS, scheduling                               | `queue` / `deque`       |
-| Linked List          | Yes      | Yes         | O(n)       | O(1)***    | O(1)***    | Frequent head insert/delete                   | `forward_list` / custom |
-| Doubly Linked List   | Yes      | Yes         | O(n)       | O(1)***    | O(1)***    | LRU cache, bidirectional walk                 | `list` / custom         |
-| Hash Map             | No       | Keys unique | O(1)       | O(1)       | O(1)       | Key–value lookup, cache                       | `unordered_map`         |
-| Ordered Map          | Sorted   | Keys unique | O(log n)   | O(log n)   | O(log n)   | Sorted key–value                              | `map`                   |
-| Hash Set             | No       | No          | O(1)       | O(1)       | O(1)       | Uniqueness, membership                        | `unordered_set`         |
-| Tree (N-ary)         | Hierarchical | Yes      | O(n)       | O(1) child | O(n)       | Hierarchies, FS, DOM                          | custom                  |
-| Binary Tree          | Hierarchical | Yes      | O(n)       | O(1) child | O(n)       | Binary hierarchies                            | custom                  |
-| BST                  | Sorted   | Policy      | O(log n)   | O(log n)   | O(log n)   | Sorted dynamic data                           | custom / `map`/`set`    |
-| Heap / Priority Queue| Partial  | Yes         | O(1) peek  | O(log n)   | O(log n)   | Priority tasks, Top-K                         | `priority_queue`        |
-| Graph                | N/A      | Edges vary  | O(V+E)     | O(1) edge  | O(E)       | Networks, routing, deps                       | custom                  |
-| Trie                 | Prefix   | N/A         | O(L)       | O(L)       | O(L)       | Autocomplete, dictionaries                    | custom                  |
-| Deque                | Yes      | Yes         | O(1) ends  | O(1) ends  | O(1) ends  | Sliding window, both-end ops                  | `deque`                 |
-| Hash Table           | No       | Keys unique | O(1)       | O(1)       | O(1)       | Associative arrays (low-level)                | custom / `unordered_map`|
+| Data Structure        | Ordered?     | Duplicates? | Avg Access | Avg Insert | Avg Delete | Best For                       | C++ Built-in / STL       |
+| --------------------- | ------------ | ----------- | ---------- | ---------- | ---------- | ------------------------------ | ------------------------ |
+| Array / vector        | Yes          | Yes         | O(1)       | O(n)\*     | O(n)\*     | Indexed lists, iteration       | `vector` / `array`       |
+| String                | Yes          | Yes (chars) | O(1) char  | O(n)†      | O(n)†      | Text, parsing, prefix/suffix   | `string`                 |
+| Stack                 | Yes          | Yes         | O(1) top   | O(1)       | O(1)       | Undo, DFS, parsing             | `stack` / `vector`       |
+| Queue                 | Yes          | Yes         | O(1) front | O(1)       | O(1)       | BFS, scheduling                | `queue` / `deque`        |
+| Linked List           | Yes          | Yes         | O(n)       | O(1)\*\*\* | O(1)\*\*\* | Frequent head insert/delete    | `forward_list` / custom  |
+| Doubly Linked List    | Yes          | Yes         | O(n)       | O(1)\*\*\* | O(1)\*\*\* | LRU cache, bidirectional walk  | `list` / custom          |
+| Hash Map              | No           | Keys unique | O(1)       | O(1)       | O(1)       | Key–value lookup, cache        | `unordered_map`          |
+| Ordered Map           | Sorted       | Keys unique | O(log n)   | O(log n)   | O(log n)   | Sorted key–value               | `map`                    |
+| Hash Set              | No           | No          | O(1)       | O(1)       | O(1)       | Uniqueness, membership         | `unordered_set`          |
+| Tree (N-ary)          | Hierarchical | Yes         | O(n)       | O(1) child | O(n)       | Hierarchies, FS, DOM           | custom                   |
+| Binary Tree           | Hierarchical | Yes         | O(n)       | O(1) child | O(n)       | Binary hierarchies             | custom                   |
+| BST                   | Sorted       | Policy      | O(log n)   | O(log n)   | O(log n)   | Sorted dynamic data            | custom / `map`/`set`     |
+| Heap / Priority Queue | Partial      | Yes         | O(1) peek  | O(log n)   | O(log n)   | Priority tasks, Top-K          | `priority_queue`         |
+| Graph                 | N/A          | Edges vary  | O(V+E)     | O(1) edge  | O(E)       | Networks, routing, deps        | custom                   |
+| Trie                  | Prefix       | N/A         | O(L)       | O(L)       | O(L)       | Autocomplete, dictionaries     | custom                   |
+| Deque                 | Yes          | Yes         | O(1) ends  | O(1) ends  | O(1) ends  | Sliding window, both-end ops   | `deque`                  |
+| Hash Table            | No           | Keys unique | O(1)       | O(1)       | O(1)       | Associative arrays (low-level) | custom / `unordered_map` |
 
 \* Vector insert/delete in the middle is O(n); `push_back` is amortized O(1).  
 \*\*\* At a known node / head (not by value search).  
@@ -965,18 +1263,18 @@ table.get("apple");  // 3
 
 ## Quick Decision Guide
 
-| Need                              | Prefer                    |
-|-----------------------------------|---------------------------|
-| Fast index access                 | `vector`                  |
-| Text / characters                 | `string`                  |
-| Unique values only                | `unordered_set`           |
-| Key → value lookup                | `unordered_map`           |
-| Sorted keys                       | `map` / `set`             |
-| Undo / reverse order              | `stack`                   |
-| Process in arrival order          | `queue`                   |
-| Priority-based processing         | `priority_queue`          |
-| Prefix / autocomplete             | Trie                      |
-| Relationships / networks          | Graph                     |
-| Sorted inserts & searches         | BST / `map`               |
-| Frequent insert at both ends      | `deque` / `list`          |
-| Cache with eviction (LRU)         | `list` + `unordered_map`  |
+| Need                         | Prefer                   |
+| ---------------------------- | ------------------------ |
+| Fast index access            | `vector`                 |
+| Text / characters            | `string`                 |
+| Unique values only           | `unordered_set`          |
+| Key → value lookup           | `unordered_map`          |
+| Sorted keys                  | `map` / `set`            |
+| Undo / reverse order         | `stack`                  |
+| Process in arrival order     | `queue`                  |
+| Priority-based processing    | `priority_queue`         |
+| Prefix / autocomplete        | Trie                     |
+| Relationships / networks     | Graph                    |
+| Sorted inserts & searches    | BST / `map`              |
+| Frequent insert at both ends | `deque` / `list`         |
+| Cache with eviction (LRU)    | `list` + `unordered_map` |
