@@ -522,9 +522,62 @@ public:
 
 - Use an array as stack and a `Map` (or object) from close → open.
 
+```ts
+function isValid(s: string): boolean {
+  if (s.startsWith("}") || s.startsWith(")") || s.startsWith("]")) {
+    return false;
+  }
+
+  const stack: string[] = [];
+  const pairs = new Map<string, string>([
+    ["(", ")"],
+    ["[", "]"],
+    ["{", "}"],
+  ]);
+
+  for (let char of s) {
+    if (char === "{" || char === "(" || char === "[") {
+      stack.push(char);
+    } else {
+      var lastChar = stack.at(-1);
+      if (lastChar !== undefined && pairs.get(lastChar) === char) {
+        stack.pop();
+      } else {
+        stack.push(char);
+      }
+    }
+  }
+  return stack.length === 0;
+}
+```
+
 ### Python
 
 - Use a `list` as stack and a `dict` from close → open.
+
+```python
+class Solution:
+    def isValid(self, s: str) -> bool:
+        if s.startswith(")") or s.startswith("}") or s.startswith("]"):
+            return False
+
+        pairs: dict[str] = {"(": ")", "[": "]", "{": "}"}
+        stack: list[str] = []
+
+        for char in s:
+            if char == "(" or char == "{" or char == "[":
+                stack.append(char)
+            else:
+                if len(stack) == 0:
+                    stack.append(char)
+                lastChar: str = stack[-1]
+                if char == pairs.get(lastChar):
+                    stack.pop()
+                else:
+                    stack.append(char)
+
+        return len(stack) == 0
+```
 
 ### C++
 
