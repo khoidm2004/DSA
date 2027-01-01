@@ -1,6 +1,6 @@
 # Operations in C++
 
-A practical reference for common control-flow and iteration patterns: loops, range-for, algorithms, and early exit.
+A practical reference for common control-flow, iteration patterns, and string operations: loops, range-for, algorithms, early exit, and prefix checks.
 
 ---
 
@@ -320,6 +320,87 @@ void dfs(const std::string& node,
 
 ---
 
+## 9. String operations
+
+**Definition:** Common string checks and transforms for LeetCode: prefix/suffix, search, slice, and rebuild. C++ uses `std::string`. This project compiles with `-std=c++17`.
+
+**Example:**
+
+```cpp
+#include <algorithm>
+#include <cctype>
+#include <string>
+
+std::string s = "([])";
+std::string word = "flower";
+std::string prefix = "flow";
+
+// Prefix / suffix in C++17 — these check the whole string
+word.find(prefix) == 0;  // true — starts with prefix
+s.find("(") == 0;        // true
+s.find(")") == 0 || s.find("}") == 0 || s.find("]") == 0;  // false
+word.size() >= 2 && word.rfind("er") == word.size() - 2;    // true — ends with "er"
+s.size() >= 1 && s.back() == ')';                          // true
+
+// C++20 also has:
+// word.starts_with(prefix);
+// word.ends_with("er");
+
+// Inside a loop, check the current character
+for (char ch : s) {
+  ch == '(';  // true only for this character
+  // s.find("(") == 0 stays true for the whole string
+}
+
+// Search
+word.find("low");                          // 1
+word.rfind("w");                           // 3
+word.find("low") != std::string::npos;     // true
+
+// Length / index / slice
+word.size();                               // 6
+word[0];                                   // 'f'
+word.substr(1, 3);                         // "low"
+word.substr(0, 4);                         // "flow"
+word.back();                               // 'r'
+std::string reversed = word;
+std::reverse(reversed.begin(), reversed.end());  // "rewolf"
+
+// Mutate / rebuild
+std::string t = word;
+t[0] = 'F';                                // "Flower"
+t += "!";
+t.push_back('!');
+
+// Char codes and conversion
+static_cast<int>('A');                     // 65
+static_cast<char>(65);                     // 'A'
+std::stoi("42");                           // 42
+std::to_string(42);                        // "42"
+
+// Digits / letters — cast to unsigned char first
+std::isdigit(static_cast<unsigned char>('7'));  // true
+std::isalpha(static_cast<unsigned char>('a'));  // true
+
+// Drop the last character (longest common prefix style)
+prefix.pop_back();                         // "flo"
+// or: prefix = prefix.substr(0, prefix.size() - 1);
+```
+
+**When to use:**
+- Prefix / suffix checks (`find(...) == 0`, or C++20 `starts_with` / `ends_with`)
+- Valid parentheses, palindrome, anagram, substring search
+- Trim one trailing character while a prefix no longer matches
+
+**Notes:**
+- `find(prefix) == 0` looks at the whole string `s`. Inside `for (char ch : s)`, compare `ch` when you mean the current character.
+- `s[i]` is a `char`. Use single quotes: `ch == '('`.
+- `find` returns `std::string::npos` when the substring is missing.
+- `std::string` is mutable: `s[0] = 'x'`, `s += ch`, and `s.pop_back()` change the same string.
+- Prefer `+=` while building in a loop. `reserve` avoids repeated reallocations.
+
+---
+
 ## Summary Table
 
 | Operation | What it iterates | Index? | Can `break`? | Best for |
@@ -332,6 +413,7 @@ void dfs(const std::string& node,
 | `std::for_each` / `transform` | Iterator range | Manual | No* | Side effects / transforms |
 | `any_of` / `all_of` / `find_if` | Iterator range | N/A | Early exit built-in | Search / predicates |
 | Recursion | Call stack | N/A | via return | Trees, DFS |
+| String ops | Characters / substrings | `s[i]` | N/A | Prefix, search, slice |
 
 \* Prefer a normal loop or `find_if`/`any_of` when you need early exit.
 
@@ -351,3 +433,6 @@ void dfs(const std::string& node,
 | Erase during walk | Iterator `for` + `erase` return |
 | Map keys + values | Range-`for` + structured bindings |
 | Tree / graph walk | Recursion or `while` + stack/queue |
+| Whole string starts with prefix | C++17: `s.find(pre) == 0` · C++20: `s.starts_with(pre)` |
+| Current character is `(` | `ch == '('` |
+| Substring / drop last char | `s.substr(pos, len)` / `s.pop_back()` |

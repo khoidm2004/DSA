@@ -1,6 +1,6 @@
 # Operations in TypeScript
 
-A practical reference for common control-flow and iteration patterns: loops, callbacks, and early exit.
+A practical reference for common control-flow, iteration patterns, and string operations: loops, callbacks, early exit, and `startsWith`.
 
 ---
 
@@ -371,6 +371,79 @@ function dfs(node: string, graph: Map<string, string[]>, visited: Set<string>) {
 
 ---
 
+## 11. String operations
+
+**Definition:** Common string checks and transforms for LeetCode: prefix/suffix, search, slice, and rebuild. TypeScript uses `string`.
+
+**Example:**
+
+```typescript
+const s = "([])";
+const word = "flower";
+const prefix = "flow";
+
+// Prefix / suffix — these check the whole string
+s.startsWith("("); // true
+s.endsWith(")"); // true
+word.startsWith(prefix); // true
+word.endsWith("er"); // true
+s.startsWith(")") || s.startsWith("}") || s.startsWith("]"); // false
+
+// Inside a loop, check the current character
+for (const char of s) {
+  char === "("; // true only for this character
+  // s.startsWith("(") stays true for the whole string
+}
+
+// Search
+word.indexOf("low"); // 1
+word.lastIndexOf("w"); // 3
+word.includes("low"); // true
+
+// Length / index / slice
+word.length; // 6
+word[0]; // "f"
+word.charAt(0); // "f"
+word.slice(1, 4); // "low"
+word.slice(0, 4); // "flow"
+word.slice(-1); // "r"
+[...word].reverse().join(""); // "rewolf"
+
+// Trim / case / replace
+"  hi  ".trim(); // "hi"
+"Hi".toLowerCase(); // "hi"
+"aa".replaceAll("a", "b"); // "bb"
+"aa".replace("a", "b"); // "ba" — first match only
+
+// Split / join / rebuild
+"a,b,c".split(","); // ["a", "b", "c"]
+["a", "b"].join("-"); // "a-b"
+const chars = [...word];
+chars.join(""); // "flower"
+
+// Char codes
+"A".charCodeAt(0); // 65
+String.fromCharCode(65); // "A"
+
+// Drop the last character (longest common prefix style)
+let pre = prefix;
+pre = pre.slice(0, -1); // "flo"
+```
+
+**When to use:**
+- Prefix / suffix checks (`startsWith` / `endsWith`)
+- Valid parentheses, palindrome, anagram, substring search
+- Convert string ↔ array when you need array methods
+
+**Notes:**
+- `startsWith` looks at the whole string `s`. Inside `for (const char of s)`, compare `char` when you mean the current character.
+- Strings are immutable. Use `slice` + concat, or `[...s]` then `join("")`.
+- `indexOf` returns `-1` when the substring is missing.
+- `replace` changes the first match. Use `replaceAll` to change every match.
+- Building with `result += ch` in a loop can be O(n²). Push to an array, then `join("")`.
+
+---
+
 ## Summary Table
 
 | Operation | What it iterates | Index? | Can `break`? | Best for |
@@ -385,6 +458,7 @@ function dfs(node: string, graph: Map<string, string[]>, visited: Set<string>) {
 | `reduce` | Array | Yes in callback | No | Fold to one value |
 | `some`/`every`/`find` | Array | Yes in callback | Early exit built-in | Search / predicates |
 | Recursion | Call stack | N/A | via return | Trees, DFS |
+| String ops | Characters / substrings | `s[i]` | N/A | Prefix, search, slice |
 
 \* Use `some`/`every` or a normal loop when you need early exit.
 
@@ -404,3 +478,6 @@ function dfs(node: string, graph: Map<string, string[]>, visited: Set<string>) {
 | Unknown iterations | `while` |
 | Object keys | `Object.keys` / `Object.entries` (or careful `for...in`) |
 | Tree / graph walk | Recursion or `while` + stack/queue |
+| Whole string starts with prefix | `s.startsWith(pre)` |
+| Current character is `(` | `char === "("` |
+| Substring / last char | `s.slice(start, end)` / `s.slice(-1)` |

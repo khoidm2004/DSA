@@ -1,6 +1,6 @@
 # Operations in Python
 
-A practical reference for common control-flow and iteration patterns: loops, comprehensions, and early exit.
+A practical reference for common control-flow, iteration patterns, and string operations: loops, comprehensions, early exit, and `startswith`.
 
 ---
 
@@ -283,6 +283,81 @@ def dfs(node, graph, visited):
 
 ---
 
+## 9. String operations
+
+**Definition:** Common string checks and transforms for LeetCode: prefix/suffix, search, slice, and rebuild. Python uses `str`.
+
+**Example:**
+
+```python
+s = "([])"
+word = "flower"
+prefix = "flow"
+
+# Prefix / suffix — these check the whole string
+s.startswith("(")                 # True
+s.endswith(")")                   # True
+s.startswith((")", "}", "]"))     # False — True if s starts with any of these
+word.startswith(prefix)           # True
+word.endswith("er")               # True
+
+# Inside a loop, check the current character
+for char in s:
+    char == "("                   # True only for this character
+    # s.startswith("(") stays True for the whole string
+
+# Search
+word.find("low")                  # 1
+word.rfind("w")                   # 3
+"low" in word                     # True
+word.index("low")                 # 1  (ValueError if missing)
+
+# Length / index / slice
+len(word)                         # 6
+word[0]                           # "f"
+word[1:4]                         # "low"
+word[:4]                          # "flow"
+word[-1]                          # "r"
+word[::-1]                        # "rewolf"
+
+# Trim / case / replace
+"  hi  ".strip()                  # "hi"
+"Hi".lower()                      # "hi"
+"aa".replace("a", "b")            # "bb"
+
+# Split / join / rebuild
+"a,b,c".split(",")                # ["a", "b", "c"]
+"-".join(["a", "b"])              # "a-b"
+chars = list(word)
+"".join(chars)                    # "flower"
+
+# Char codes
+ord("A")                          # 65
+chr(65)                           # "A"
+
+# Digits / letters
+"7".isdigit()                     # True
+"a".isalpha()                     # True
+"a7".isalnum()                    # True
+
+# Drop the last character (longest common prefix style)
+prefix = prefix[:-1]              # "flo"
+```
+
+**When to use:**
+- Prefix / suffix checks (`startswith` / `endswith`)
+- Valid parentheses, palindrome, anagram, substring search
+- Convert string ↔ list when you need list methods
+
+**Notes:**
+- `startswith` looks at the whole string `s`. Inside `for char in s`, compare `char` when you mean the current character.
+- `startswith` can take one string or a tuple of strings.
+- Strings are immutable. Build a new string, or use `list(s)` then `"".join(chars)`.
+- Prefer `find` when the substring may be missing (`find` returns `-1`). `index` raises `ValueError`.
+- Building with `result += ch` in a loop can be O(n²). Append to a list, then `"".join(chars)`.
+
+---
+
 ## Summary Table
 
 | Operation | What it iterates | Index? | Can `break`? | Best for |
@@ -296,6 +371,7 @@ def dfs(node, graph, visited):
 | `any` / `all` / `next` | Iterable | N/A | Early exit built-in | Search / predicates |
 | `map` / `filter` / `zip` | Iterables | N/A | No | Functional helpers |
 | Recursion | Call stack | N/A | via return | Trees, DFS |
+| String ops | Characters / substrings | `s[i]` | N/A | Prefix, search, slice |
 
 ---
 
@@ -312,3 +388,6 @@ def dfs(node, graph, visited):
 | Dict keys + values | `.items()` |
 | Parallel lists | `zip` |
 | Tree / graph walk | Recursion or `while` + stack/queue |
+| Whole string starts with prefix | `s.startswith(pre)` |
+| Current character is `(` | `char == "("` |
+| Substring / reverse | `s[start:end]` / `s[::-1]` |
