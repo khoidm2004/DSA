@@ -582,3 +582,45 @@ class Solution:
 ### C++
 
 - Use `stack<char>` and `unordered_map<char, char>` from close → open.
+
+```cpp
+#include <stack>
+#include <string>
+#include <unordered_map>
+
+class Solution {
+public:
+  bool isValid(std::string s) {
+    if (s.find("}") == 0 || s.find("]") == 0 || s.find(")") == 0) {
+      return false;
+    }
+
+    std::unordered_map<char, char> pairs = {
+        {'(', ')'},
+        {'[', ']'},
+        {'{', '}'},
+    };
+
+    std::stack<char> stack;
+
+    for (char ch : s) {
+      if (ch == '{' || ch == '[' || ch == '(') {
+        stack.push(ch);
+      } else {
+        if (stack.empty()) {
+          stack.push(ch);
+        } else {
+          char lastChar = stack.top();
+          if (pairs[lastChar] == ch) {
+            stack.pop();
+          } else {
+            stack.push(ch);
+          }
+        }
+      }
+    };
+
+    return stack.empty();
+  }
+};
+```
